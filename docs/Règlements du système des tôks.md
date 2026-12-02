@@ -16,11 +16,18 @@ Proposition soumise à l’assemblée générale, le \[...\] 2026
 
 ## SECTION 1 Fondements
 
-### 1.1 Le revenu universel
+### 1.1 Un système économique universel
 
 Le système des tôks est fondé sur le principe que chaque umain¹ reçoit un flot constant d’argent liquide entre sa naissance et sa mort. Le débit de ce flot est le même pour tous les umains à toutes les époques.
 
-¹ Umain : personne physique, individu de la race des grands singes chanteurs. Dans le système des tôks, le mot personne, qu'il soit suivi de physique ou moral, désigne uniquement les umains. 
+<small>
+¹Umain : personne² physique, individu de la race des grands singes chanteurs.
+
+²Personne : individu de la race des grands singes chanteurs. Dans le système des tôks, le mot personne, qu'il soit suivi de physique ou moral, désigne uniquement les umains. Le système des tôks ne reconnait pas le statut de personne aux autres animaux³, ni aux machines et encore moins aux idées.
+
+³Animaux : le système des tôks n'a rien contre les animaux (il considère d'ailleurs que les umains sont des animaux avec qui la coopération est possible), mais il ne concerne pas d'autres animaux que ceux de la race umaine. Les crapauds peuvent avoir les tôds s'iels le veulent, mais iels n'auront pas les tôks.
+</small>
+
 
 ### 1.2 L'unité de monnaie
 
