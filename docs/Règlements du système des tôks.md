@@ -16,21 +16,45 @@ Proposition soumise à l’assemblée générale, le \[...\] 2026
 
 ## SECTION 1 Fondements
 
-### 1.1 Le revenu universel minimum garanti
+### 1.1 Le revenu universel
 
 Le système des tôks est fondé sur le principe que chaque umain¹ reçoit un flot constant d’argent liquide entre sa naissance et sa mort. Le débit de ce flot est le même pour tous les umains à toutes les époques.
 
-¹ Umain : personne physique, individu de la race des grands singes chanteurs.
+¹ Umain : personne physique, individu de la race des grands singes chanteurs. Dans le système des tôks, le mot personne, qu'il soit suivi de physique ou moral, désigne uniquement les umains. 
+
+### 1.2 L'unité de monnaie
+
+Un tôk correspond à la quantité d'argent liquide qu'une personne reçoit de son revenu universel en 15 jours.
+
+### 1.3 Un revenu minimum garanti
+
+Chaque personne est garandie de reçoit au minimum le revenu universel de 1 tôk par 15 jours entre sa naissance et sa mort.
+
+La seule façon de garantir que ce revenu soi
+
+
+Le revenu universel est le seul et unique mécanisme de création de l'argent liquide dans le système des tôks.
+
+
+
+
+### 1.3 
 
 ### 1.2 Un système d’opération en douceur
 
-Le système des tôks est un système informatique qui passe le contrôle qualité ABCDE:
+Le système des tôks est un système économique qui passe le contrôle qualité ABCDE:
 
 #### 1.2.1 Accessible
 
-Le système des tôks est ouvert à ce que tous les umains soit utilisateurs, et les personnes l’utilisent parce que son utilisation est agréable. Par contre, le développement et sa maintenance sont exclusivement la responsabilité des membres de Smoothop.
+Tous les umains ont le droit d'utiliser le système des tôks et de recevoir 1 tôk par 15 jours. Mais il n'y a pas de droit sans devoir. Il n'y a pas de liberté sans obligation morale envers les uns et les autres.
 
-Investir son temps·personne dans le développement ou la maintenance du système des tôks, peut paraître comme un acte altruiste, ce qui n'exclut pas qu’il soit également un plaisir égoïste, tant qu’on réalise un travail que l’on pense nécessaire et que l’on est bien payé en tôks pour le faire.
+Le système des tôks est ouvert à ce que tous les umains soit utilisateurs à condition qu'iels trouvent le système agréable. Le système des tôks doit être smoothop d'utilisation.
+
+Le développement et la maintenance du système des tôks est exclusivement la responsabilité des membres de Smoothop.
+
+Investir son temps·personne dans le développement ou la maintenance du système des tôks peut paraître comme un acte altruiste, mais c'est purement pour le profit.
+
+Travailler à développer et maintenir le système des tôks doit être un plaisir égoiste et on doit être bien payé pour le faire. ce qui n'exclut pas qu’il soit également un plaisir égoïste, tant qu’on réalise un travail que l’on pense nécessaire et que l’on est bien payé en tôks pour le faire.
 
 Il n’y a pas de revenu universel si on n’y a pas accès. De ce fait, le système des tôks doit tendre à minimiser les barrières à l’entrée. Ceci implique que le système doit rester aussi simple (rapidement compréhensible) que possible. De plus, il doit fournir aux utilisateurs les outils et l’information pour faciliter son adoption.
 
