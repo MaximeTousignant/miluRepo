@@ -7,12 +7,23 @@
 
 Rédigés par
 
-Maxime Tousignant  
-co-fondateur, président (10/2021 \- 07/2025), vice-président (07/2025 \- ) et trésorier (10/2021 \- )
+**Lucie Montard**
+Cofondatrice (2021-10-15), Présidente (2025 → ...)
+
+**Kenya Piña**
+
+Secrétaire (2025-02-19 → ...)
+
+**Maxime Tousignant**
+Cofondatreur (2021-10-15), 
+Président (2021-10-15 → 2025-07-14), Vice-Président (2025-07-14 → ...),
+Trésorier (2021-10-15 - ...)
+
 
 Version 2.0
 
-Proposition soumise à l’assemblée générale, le \[...\] 2026
+Proposition soumise à l’assemblée générale, le \[...\] 2027
+
 
 ## SECTION 1 Fondements
 
@@ -21,17 +32,20 @@ Proposition soumise à l’assemblée générale, le \[...\] 2026
 Le système des tôks est fondé sur le principe que chaque umain¹ reçoit un flot constant d’argent liquide entre sa naissance et sa mort. Le débit de ce flot est le même pour tous les umains à toutes les époques.
 
 <small>
-¹Umain : personne² physique, individu de la race des grands singes chanteurs.
 
-²Personne : individu de la race des grands singes chanteurs. Dans le système des tôks, le mot personne, qu'il soit suivi de physique ou moral, désigne uniquement les umains. Le système des tôks ne reconnait pas le statut de personne aux autres animaux³, ni aux machines et encore moins aux idées.
+¹Umain : Nous écrivons Umain sans *H*, car le genre du mot Humain n'est pas assez neutre (pas assez universel) pour le sens que l'on veut lui donner dans le présent document. En effet, le *H* d'*H*umain renvoit aux Hommes, ce qui exclut les Femmes que l'on veut clairement inclure dans la définition du mot Umain.
 
-³Animaux : le système des tôks n'a rien contre les animaux (il considère d'ailleurs que les umains sont des animaux avec qui la coopération est possible), mais il ne concerne pas d'autres animaux que ceux de la race umaine. Les crapauds peuvent avoir les tôds s'iels le veulent, mais iels n'auront pas les tôks.
 </small>
-
 
 ### 1.2 L'unité de monnaie
 
-Un tôk correspond à la quantité d'argent liquide qu'une personne reçoit de son revenu universel en 15 jours.
+Un tôk correspond à la quantité d'argent liquide qu'une personne² reçoit de son revenu universel en 15 jours.
+
+<small>
+
+²Personne : Dans le système des tôks, le mot personne, qu'il soit suivi de physique ou moral, désigne uniquement un individu de l'espèce umaine. Personne = Umain.
+
+</small>
 
 ### 1.3 Un revenu minimum garanti
 
