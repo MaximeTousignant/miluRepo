@@ -1,6 +1,31 @@
 # Chapitre Te: Le temps·umain
 
+> Pour une pensée propre
+> — François Hertel
 
+Il faut compendre le mystère cosmique et notre propre condition umaine.
+Dans ce chaptitre, je sépare ce problème en deux parties: Le temps et Les umains. 
+
+
+## Le Temps
+
+La première partie concerne une pensée claire du temps, ce qui nous amènera à développer un modèle simpliste du Cosmos. Dans lequel la Terre tourne en cercle autour du soleil qui se situe au milieu d'un grand dôme très éloigné du style planétarium.
+
+Dans ce modèle, les atomes sont composés de noyaux durs comme des billes, mais recouverte de velcro. Neutron et protons. Force électromagnétique.... Champ électronique et potentiel vecteur magnétique.
+
+
+Imagine un espace infini en 3 dimensions. Tu es une particule au point zéro. Tu tiens 3 règles infinies et bien droite. Une dans chaque main. Le point où ta main tiens la règle est ton zéro. Il y a des marques à espacement régulier sur chacune de tes règles.
+
+
+ Tu tiens tes 3 règles à 90 Mais il y a une grande règle au milieu de la pièce infinie. En fait 3 règles infinies à 90° les unes des autres. Orthogonales les unes aux autres.
+
+
+Autre image de toutes les particules alignées dans un plan à l'instant zéro. Puis diffusion libre. Le mur de feu duquel on s'éloigne.
+
+Image de l'escalier roulant en collimasson. Il s'enfonce dans le puis dans le noir. Alors il faut marcher pour rester sur place. Il y a un mirroir en haut de l'escalier. Une marche par heure. 360 heures pour 1 étage.
+
+
+## Les Umains
 ---
 
 ## ✂️ Collage

@@ -1,29 +1,33 @@
 ![Logo de Smoothop][image1]
 
 # Règlements du système des tôks
+
 *Annexe des règlements généraux*
+
+Version 2.0
 
 ---
 
 Rédigés par
 
+
+<!-- ceci est un commentaire-->
 **Lucie Montard**
 Cofondatrice (2021-10-15), Présidente (2025 → ...)
 
-**Kenya Piña**
-
+**Kenya Piña**\
 Secrétaire (2025-02-19 → ...)
 
-**Maxime Tousignant**
-Cofondatreur (2021-10-15), 
-Président (2021-10-15 → 2025-07-14), Vice-Président (2025-07-14 → ...),
+**Maxime Tousignant**\
+Cofondatreur (2021-10-15),\
+Président (2021-10-15 → 2025-07-14), Vice-Président (2025-07-14 → ...),\
 Trésorier (2021-10-15 - ...)
 
-
-Version 2.0
+---
 
 Proposition soumise à l’assemblée générale, le \[...\] 2027
 
+---
 
 ## SECTION 1 Fondements
 
@@ -33,7 +37,7 @@ Le système des tôks est fondé sur le principe que chaque umain¹ reçoit un f
 
 <small>
 
-¹Umain : Nous écrivons Umain sans *H*, car le genre du mot Humain n'est pas assez neutre (pas assez universel) pour le sens que l'on veut lui donner dans le présent document. En effet, le *H* d'*H*umain renvoit aux Hommes, ce qui exclut les Femmes que l'on veut clairement inclure dans la définition du mot Umain.
+¹Umain : Individu de l'espèce umaine. Nous écrivons *umain* sans *h*, car le genre du mot humain n'est pas assez neutre (pas assez universel) pour le sens que l'on veut lui donner dans le présent document. En effet, le *h* d'*humain* renvoit aux *hommes* avec un grand *H*, ce qui exclut les *femmes* avec un grand *F* que l'on veut explicitement inclure dans la définition du mot umains.
 
 </small>
 
@@ -49,23 +53,25 @@ Un tôk correspond à la quantité d'argent liquide qu'une personne² reçoit de
 
 ### 1.3 Un revenu minimum garanti
 
-Chaque personne est garandie de reçoit au minimum le revenu universel de 1 tôk par 15 jours entre sa naissance et sa mort.
-
-La seule façon de garantir que ce revenu soi
-
+Chaque personne est garandie de recevoir au minimum le revenu universel de 1 tôk par 15 jours entre sa naissance et sa mort, car cet argent liquide est créé.
 
 Le revenu universel est le seul et unique mécanisme de création de l'argent liquide dans le système des tôks.
 
+### 1.4 La désintégration
+
+Comme toute chose précieuse, les tôks sont éphèmères. Les tôks se désintègrent en continu avec une demi-vie de 50 ans.
+
+La désintégration est le seul et unique mécanisme de destruction de l'argent liquide dans le système des tôks.
 
 
+> Réviser jusqu'ici
 
-### 1.3 
 
-### 1.2 Un système d’opération en douceur
+## SECTION 2 Un système d’opération en douceur
 
 Le système des tôks est un système économique qui passe le contrôle qualité ABCDE:
 
-#### 1.2.1 Accessible
+### 2.1 Accessible
 
 Tous les umains ont le droit d'utiliser le système des tôks et de recevoir 1 tôk par 15 jours. Mais il n'y a pas de droit sans devoir. Il n'y a pas de liberté sans obligation morale envers les uns et les autres.
 
@@ -81,13 +87,13 @@ Il n’y a pas de revenu universel si on n’y a pas accès. De ce fait, le syst
 
 Transparent, historique accessible, open source.
 
-#### 1.2.2 Bénéfique
+### 2.2 Bénéfique
 
 Le progrès doit être moral, où alors on fait fausse route. \-Gabrielle Roy
 
 Le système des tôks me permet de faire des échanges consentants qui soit à la fois bénéfique à moi-même et aux autres personnes impliquées dans l’échange. Comme un partage plaisant. Le système des tôks ne doit pas faire chier. Sauf lorsqu’il vend (en tôks) des laxatifs.
 
-#### 1.2.3 Cohérent
+### 2.3 Cohérent
 
 Le système des tôks est accessible et c’est un système informatique (Art. 0.0 et Art. 0.1), alors on peut en conclure qu’il doit être open source, c’est-à-dire qu’il doit être publié publiquement. Dans un langue mathématique rigoureuse.
 
@@ -101,7 +107,7 @@ Il doit être transparent et ouvert à la critique en général. Passe un contr�
 
 Un système économique est une construction de l’esprit humain. Pour que cette construction soit durable elle doit être cohérente (sans incohérence). Le système des tôks doit dire ce qu'il fait et faire ce qu’il dit.
 
-#### 1.2.4 Démocratique
+### 2.4 Démocratique
 
 On choisit des règles de vie collectives que l’on vote avec le principe 1 umain \= 1 vote.
 
@@ -111,17 +117,23 @@ L’utilisation d’un système économique réponse sur la confiance. Transpare
 
 En particulier il respecte le principe de 1 humain \= 1 vote. Idée de contrat social, universel. On se reconnaît des devoirs tant qu’ils engendrent des droits qui en valent la peine.
 
-#### 1.2.5 Équitable
+### 2.5 Équitable
 
 Dans ses règlements, le système des tôks doit traiter tous les umains équitablement.
 
 Le système doit passivement tendre à réduire les inégalités.
 
-## SECTION 2 Unités et Symbols
+
+> Début chantier 
+
+## SECTION 3 Unités et Symboles
+
 
 ### 1.1 Les unités du système international
 
 Dans toutes les situations, le système des tôks se soumet entièrement aux définitions des unités du Système international (SI), qui définit sur des bases physiques la seconde, le mètre, le kilogramme, l'ampère, le kelvin, la mole et la candela.
+
+> À mettre ailleurs le système impérial victorieux dans le livre de la transition en douceur.
 
 ### 1.2 Les unités du système impérial
 
@@ -202,7 +214,7 @@ Les membres doivent utiliser exclusivement la plateforme informatique mise en pl
 
 Par les membres de Smoothop pour tous les umain.es
 
-## SECTION 3 Utilisateurs
+## SECTION 4 Utilisateurs
 
 ### 3.1 Types d’utilisateurs
 
