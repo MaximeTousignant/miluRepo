@@ -1,5 +1,31 @@
-# Contexte Smoothop
+# Smoothop
+Smoothop est l'idée de l'opération en douceur dont l'opératrice en douceur sera la déesse.
 
+En fait, l'opération en douceur, c'est d'abord et avant tout une question de style. Un idéal de sexyness.
+
+Alors cette déesse, elle doit avoir un nom cool. Genre Maxwel Boltzuman. Maxwel Blotzuman qu'iel s'appelait.
+
+Et la corde se mit à vibrer à la bonne fréquence. Une chanson du passée pour calmer mes nerfs.
+
+La voie existe, je l'ai vue. Maintenant les vagues se referme. Qu'est-ce que tu vas faire d'autre que de marcher. Il marcha sur l'eau et mourru nayé.
+
+Il n'avait pas de bateau pour voyager, pour survivre à la tempête et voyager.
+
+Je suis perdu dans la tempête qu'est la vie.
+
+Mais où aller? Donne moi une horloge, une boussole, un téléscope et un téléphone et on s'en reparle, si tu vois ce que je veux dire.
+
+Il faut communiquer en douceur pour s'échanger un message important. Le style de la communication est primordiale.
+
+L'opératice en douceur, c'est moi, l'autrice qui écrit les aventures de Maxwel Bolzuman, la déesse de l'opération en douceur et de sa partenaire Lumière Montagne.
+
+Lumière Montagne conduisait sa moto sans casque mais avec verres fumées 
+
+
+C'est d'abord et avant tout leur style.
+L'opératrice en douceur vis des aventures.
+Elle pi sa blonde avec leur lunettes soleils en moto électrique.
+Elle voyages comme elles peuvent, en amour
 Tu peux visiter https://www.smoothop.org/ au besoin — c'est le site officiel de Smoothop.
 
 ## L'organisme
@@ -46,3 +72,10 @@ Plutôt que de lutter contre les courants économiques, Smoothop crée des incit
 ## Le but ultime
 
 Vendre de l'énergie 100 % renouvelable, bon marché, en tôks.
+
+Acheter une moto électrique et voyager.
+
+Vendre des motos électrique au méthanol renouvelable.
+
+Prendre un siège dans l'avion supraconducteur à l'hydrogène liquide.
+

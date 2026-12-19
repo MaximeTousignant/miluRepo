@@ -1,5 +1,26 @@
 # Chapitre Fa: Du soleil en pleine face
 
+Smoothop est l'idée de l'opération en douceur dont l'opératrice en douceur sera la déesse.
+
+En fait, l'opération en douceur, c'est d'abord et avant tout une question de style. Un idéal de sexyness.
+
+Alors cette déesse, elle doit avoir un nom cool. Genre Maxwel Boltzuman. Maxwel Blotzuman qu'iel s'appelait.
+
+Et la corde se mit à vibrer à la bonne fréquence. Une chanson du passée pour calmer mes nerfs.
+
+La voie existe, je l'ai vue. Maintenant les vagues se referme. Qu'est-ce que tu vas faire d'autre que de marcher. Il marcha sur l'eau et mourru nayé. Il n'avait pas de bateau pour voyager. Pas de boué pour survivre à la tempête. Point d'avion électrique pour voyager.
+
+Je suis comme vous tous perdue dans la tempête qu'est la vie.
+
+Mais où aller? Donne moi une horloge, donne moi une boussole, donne moi un téléscope, un gyroscope pour et une radio pour communiquer ma position dans l'espacétems, une connexion internet encryptée avec un téléphone sans fil,
+
+ quelque chose pour m'aider un libre, un guide, une téléphone pour appeler à l'aide quand j'en ai besoin. Donne moi tout ça et peut être qu'un jour  et on s'en reparle, si tu vois ce que je veux dire.
+
+Il faut communiquer en douceur pour s'échanger un message important. Le style de la communication est primordiale.
+
+L'opératice en douceur, c'est moi, l'autrice qui écrit les aventures de Maxwel Bolzuman, la déesse de l'opération en douceur et de sa partenaire Lumière Montagne.
+
+Lumière M
 
 ---
 

@@ -1,5 +1,18 @@
 # Chapitre Si: Il vaut mieux coopérer si on veut survivre
 
+Le peuple Kébécoa avait tout pour lui. C'était un village magnifique dans la vallée du Saint-Laurent. On disait que c'était glacial en hiver, mais en réalité c'était pour faire fuire les touristes particuliers dont les Kébécoas avaient horreurs. Ceux qui venaient faire chier les autres avec leur accent désagréable. Pendant que chacun allait se planquer avec les siens bien au chaud pendant quelques semaines bien méritées.
+
+Je ne suis pas raciste, mais je descend d'une culture au passé raciste. C'est le genre de phrase qu'on pouvait voler au passage d'un trotoir dans les rues de Montréal, la capitale économique de la vallée du Saint-Laurent.
+
+Une neige fine tombait quelques jours avant le solstice d'hiver qu'ils appelaient Noël.
+Les sapins et autres conifères avaient été sacrifiés. Il étaient décorés pour les honnorés. On irait bientôt les incinérés. 
+
+Montréal tenait son nom de la montagne royale qui vivait en son centre et qu'on décorait d'une couronne en tout temps.
+
+Au sommet de la montagne un palais magnifique. La maison du mont royale d'où on pouvait admirer la ville et le fleuve dans toute sa splendeur.
+
+C'était de là que le tunel à vélo suspendu descendait dans la ville. C'était pour cela et pour la vue sur le fleuve qu'aucun bâtiment de devait jamais dépasser la hauteur du Mont-Royal.
+
 
 ---
 
