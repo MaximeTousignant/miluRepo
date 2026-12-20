@@ -1,5 +1,6 @@
 ![Logo de Smoothop][image1]
 
+---
 # Règlements du système des tôks
 
 *Annexe des règlements généraux*
@@ -11,14 +12,14 @@ Version 2.0
 Rédigés par
 
 
-**Lucie Montard**
+**Lucie Montard**\
 Cofondatrice (2021-10-15), Présidente (2025 → ...)
 
 **Kenya Piña**\
 Secrétaire (2025-02-19 → ...)
 
 **Maxime Tousignant**\
-Cofondatreur (2021-10-15),\
+Cofondateur (2021-10-15),\
 Président (2021-10-15 → 2025-07-14), Vice-Président (2025-07-14 → ...),\
 Trésorier (2021-10-15 - ...)
 
@@ -30,23 +31,27 @@ Proposition soumise à l’assemblée générale, le \[...\] 2027
 
 ## SECTION 1 Fondements
 
-### 1.1 Un revenu universel minimum garanti
+### 1.1 L'existence du revenu universel minimum garanti
 
 Le système des tôks est fondé sur le principe que chaque umain¹ reçoit un flot constant d’argent liquide entre sa naissance et sa mort. Le débit de ce flot est le même pour tous les umains à toutes les époques. Ce flot constant d'argent liquide distribué à chaque personne² vivante en tout temps se nomme le revenu universel minimum garanti.
 
 <small>
 
-¹Umain : Individu de l'espèce umaine. Nous écrivons *umain* sans *h*, car le genre du mot humain n'est pas assez neutre (pas assez universel) pour le sens que l'on veut lui donner dans le présent document. En effet, le *h* d'*humain* renvoit aux *hommes* avec un grand *H*, ce qui exclut les *femmes* avec un grand *F* que l'on veut explicitement inclure dans la définition du mot umains.
+¹Umain : Individu de l'espèce umaine. Nous écrivons *umain* sans *h*, car le genre du mot humain n'est pas assez neutre (pas assez universel) pour le sens que l'on veut lui donner dans le présent document. En effet, le *h* d'*humain* renvoie aux *hommes* avec un grand *H*, ce qui exclut les *femmes* avec un grand *F* que l'on veut explicitement inclure dans la définition du mot umains.
 
 ²Personne : Dans le système des tôks, le mot personne, qu'il soit suivi de physique ou moral, désigne uniquement un individu de l'espèce umaine. Personne = Umain.
 
 </small>
 
-### 
+### 1.2 Montant du revenu universel garanti
 
-### 1.2 L'unité de monnaie
+Le montant du revenu universel garanti est de 1 tôk par 15 jours.
+
+### 1.2.1 L'unité de monnaie
 
 Un tôk correspond à la quantité d'argent liquide qu'une personne reçoit de son revenu universel en 15 jours.
+
+# 1.2.2
 
 <small>
 
@@ -436,7 +441,7 @@ Le système des tôks reconnaît la notion de propriété individuelle (proprié
 
 [^2]:  Une monnaie conventionnelle
 
-[image1]: figures/smoothop_logo_wave_largetext_fr_transparent.svg
+[image1]: figures/smoothop_logo_wave_largetext_fr_darkmode.svg
 
 [image2]: figures/reglements-symbole-tok.png
 
