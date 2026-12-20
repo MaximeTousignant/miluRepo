@@ -52,14 +52,17 @@ Un tôk est la quantité d'argent liquide qu'une personne reçoit de son revenu 
 Ainsi, le flot du revenu universel coule en continue à la vitesse constante de **1 tôk par 15 jours**.
 
 
-### 1.3 Argent liquide et solde positif 
+
 
 
 ### 1.4 Création et destruction
 
 
+### 1.3 Argent liquide et solde positif
 
-Ce flot coule en continu, de façon constante, à la vitesse du revenu universel qui est de 1 tôk par 15 jours.
+L'argent liquide est la montant de tôks contenu dans un compte. Un actif auquel on attribue une valeur d'échange de 10 tôks a une valeur équivalente à 10 tôks. Cet actif ne constitue pas de l'argent liquide. Seuls les tôks sont de l'argent liquide.
+
+Il n’est pas permis qu’un compte de tôks affiche un solde négatif.
 
 
 
@@ -231,9 +234,6 @@ Les tôks se désintègrent en continu avec une **demi-vie de 50 ans**. Les tô
 
 *Le mécanisme de désintégration a pour but d’encourager la circulation des tôks en décourageant l’accumulation excessive de ceux-ci. En ce sens, la désintégration dans le système des tôks équivaut, d’une certaine façon, à un taux d’inflation fixe d’environ 1.4% par année.* 
 
-### 4.3 Solde positif
-
-Il n’est pas permis qu’un compte de tôks affiche un solde négatif.
 
 ### 4.4 Transactions de base
 
