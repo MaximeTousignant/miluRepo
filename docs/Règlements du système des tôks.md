@@ -136,50 +136,6 @@ Le système doit passivement tendre à réduire les inégalités.
 
 Dans toutes les situations, le système des tôks se soumet entièrement aux définitions des unités du Système international (SI), qui définit sur des bases physiques la seconde, le mètre, le kilogramme, l'ampère, le kelvin, la mole et la candela.
 
-> À mettre ailleurs le système impérial victorieux dans le livre de la transition en douceur.
-
-### 1.2 Les unités du système impérial
-
-Le système des tôks défini le système impérial Victorieux dans lequel, on compte en base dix; Les dix chiffres dans l’ordre avec leur symbol entre parenthèse sont zéro (0), un (1), deux ( vers le haut sont un   0, 1, 2, 3, 4, 5 ,6, 7, 8, 9; En notation décimale, ce qui est à gauche 
-
-Un quart égale 0
-
-Un mille mètre égale un kilomètre
-
-Un pouce égale un quart de décimètre
-
-Un centimètre cube égale un millilitre
-
-Une tasse égale un quart de litre
-
-Une pinte égale un demi litre
-
-Un galon égal quatre litres
-
-Un litre d’eau pèse un kilogramme
-
-Un kilogramme égale à deux livres
-
-Une roche égale trois livres
-
-Une livre est la masse d’une pinte d’eau
-
-L’eau gèle à zéro degrés Celsius dans des conditions atmosphériques normales
-
-L’eau bout à cent degrés Celsius dans des conditions atmosphériques normales
-
-Moins deux cent soixante treize degrés point quinze 
-
-Le froid absolu égale moins deux cent soixante 
-
-Le tôk
-
-Comme un litre correspond Le tôk est l’unité de monnaie dans le système des tôks. Un tôk correspond à la quantité d’argent liquide qu’une personne reçoit de son revenu universel en 15 jours.
-
-La plus petite fraction d’intérêt pratique est le millitôk qui est égal à 0.001 tôk. Une valeur dénotée en tôks s’écrit avec 3 décimales. Ex: 12.345 tôks se prononce “douze tôks et trois cents quarante-cinq millitôks”.
-
-c = sqrt(-1) ?
-
 ### 1.3 Symbole de la monnaie
 
 Le symbole officiel du tôk est formé de la lettre grecque tau traversée d’une barre verticale : ![][image2].

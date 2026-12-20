@@ -759,6 +759,49 @@ Je suis une singesse sur Terre et je n’ai pas peur.
 
 Je suis l’opératrice en douceur.
 
+### 36. (chantier) Les unités : l'impérial Victorieux, le tôk
+<sub>✂️ *Règlements du système des tôks* § Section 3 Unités et Symboles · déplacé tel quel le 2026-12-20 — la note disait « À mettre ailleurs le système impérial victorieux dans le livre de la transition en douceur »</sub>
+
+Le système des tôks défini le système impérial Victorieux dans lequel, on compte en base dix; Les dix chiffres dans l’ordre avec leur symbol entre parenthèse sont zéro (0), un (1), deux ( vers le haut sont un   0, 1, 2, 3, 4, 5 ,6, 7, 8, 9; En notation décimale, ce qui est à gauche 
+
+Un quart égale 0
+
+Un mille mètre égale un kilomètre
+
+Un pouce égale un quart de décimètre
+
+Un centimètre cube égale un millilitre
+
+Une tasse égale un quart de litre
+
+Une pinte égale un demi litre
+
+Un galon égal quatre litres
+
+Un litre d’eau pèse un kilogramme
+
+Un kilogramme égale à deux livres
+
+Une roche égale trois livres
+
+Une livre est la masse d’une pinte d’eau
+
+L’eau gèle à zéro degrés Celsius dans des conditions atmosphériques normales
+
+L’eau bout à cent degrés Celsius dans des conditions atmosphériques normales
+
+Moins deux cent soixante treize degrés point quinze 
+
+Le froid absolu égale moins deux cent soixante 
+
+Le tôk
+
+Comme un litre correspond Le tôk est l’unité de monnaie dans le système des tôks. Un tôk correspond à la quantité d’argent liquide qu’une personne reçoit de son revenu universel en 15 jours.
+
+La plus petite fraction d’intérêt pratique est le millitôk qui est égal à 0.001 tôk. Une valeur dénotée en tôks s’écrit avec 3 décimales. Ex: 12.345 tôks se prononce “douze tôks et trois cents quarante-cinq millitôks”.
+
+c = sqrt(-1) ?
+
 ### Ailleurs dans les archives
 
 - **Les notes de physique de l'expérience d'Alice et Bob** : le cube de vingt mètres, le temps de Planck, la métrique de Minkowski et le temps imaginaire, deux miroirs et un photon. Ce sont des notes de travail, trop brutes pour le collage. — `archives/Brouillons.md`, l. 648-665 et 679-701
