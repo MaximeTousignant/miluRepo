@@ -11,7 +11,6 @@ Version 2.0
 Rédigés par
 
 
-<!-- ceci est un commentaire-->
 **Lucie Montard**
 Cofondatrice (2021-10-15), Présidente (2025 → ...)
 
@@ -31,23 +30,27 @@ Proposition soumise à l’assemblée générale, le \[...\] 2027
 
 ## SECTION 1 Fondements
 
-### 1.1 Un système économique universel
+### 1.1 Un revenu universel minimum garanti
 
-Le système des tôks est fondé sur le principe que chaque umain¹ reçoit un flot constant d’argent liquide entre sa naissance et sa mort. Le débit de ce flot est le même pour tous les umains à toutes les époques.
+Le système des tôks est fondé sur le principe que chaque umain¹ reçoit un flot constant d’argent liquide entre sa naissance et sa mort. Le débit de ce flot est le même pour tous les umains à toutes les époques. Ce flot constant d'argent liquide distribué à chaque personne² vivante en tout temps se nomme le revenu universel minimum garanti.
 
 <small>
 
 ¹Umain : Individu de l'espèce umaine. Nous écrivons *umain* sans *h*, car le genre du mot humain n'est pas assez neutre (pas assez universel) pour le sens que l'on veut lui donner dans le présent document. En effet, le *h* d'*humain* renvoit aux *hommes* avec un grand *H*, ce qui exclut les *femmes* avec un grand *F* que l'on veut explicitement inclure dans la définition du mot umains.
 
+²Personne : Dans le système des tôks, le mot personne, qu'il soit suivi de physique ou moral, désigne uniquement un individu de l'espèce umaine. Personne = Umain.
+
 </small>
+
+### 
 
 ### 1.2 L'unité de monnaie
 
-Un tôk correspond à la quantité d'argent liquide qu'une personne² reçoit de son revenu universel en 15 jours.
+Un tôk correspond à la quantité d'argent liquide qu'une personne reçoit de son revenu universel en 15 jours.
 
 <small>
 
-²Personne : Dans le système des tôks, le mot personne, qu'il soit suivi de physique ou moral, désigne uniquement un individu de l'espèce umaine. Personne = Umain.
+
 
 </small>
 
@@ -395,40 +398,40 @@ Proposition de modification
 
 Règlements en vigueur au 23 mai 2024
 
-### 3.12 Le Stôk-Marquette
+### 3.12 Le $tôkEx
 
-Le Stôk-Marquette est une plateforme qui permet aux utilisateurs d’échanger entre eux des tôks contre une sélection d’actifs fongibles[^1]. Les échanges sur le Stôk-Marquette s’effectuent en continu et le prix d’achat ou de vente est toujours égal au prix du marché. Le prix du marché correspond à l’équilibre entre l’offre et la demande.
+Le $tôkEx est une plateforme qui permet aux utilisateurs d’échanger entre eux des tôks contre une sélection d’actifs fongibles[^1]. Les échanges sur le $tôkEx s’effectuent en continu et le prix d’achat ou de vente est toujours égal au prix du marché. Le prix du marché correspond à l’équilibre entre l’offre et la demande.
 
-Sur la plateforme, un utilisateur détient un portefeuille contenant un compte pour chaque actif fongible qu’il souhaite échanger. Un utilisateur ne peut pas perdre plus que ce qu’il dépose dans son portefeuille en participant au Stôk-Marquette.
+Sur la plateforme, un utilisateur détient un portefeuille contenant un compte pour chaque actif fongible qu’il souhaite échanger. Un utilisateur ne peut pas perdre plus que ce qu’il dépose dans son portefeuille en participant au $tôkEx.
 
 #### 3.12.1 Fonctionnement
 
-Pour participer au Stôk-Marquette, un utilisateur doit d’abord déposer un montant en tôks et/ou en dollars canadiens (CAD), par exemple, dans son portefeuille. À tout moment, l’utilisateur peut déposer un montant additionnel dans son portefeuille, ou retirer une partie ou la totalité du montant qui s’y trouve.
+Pour participer au $tôkEx, un utilisateur doit d’abord déposer un montant en tôks et/ou en dollars canadiens (CAD), par exemple, dans son portefeuille. À tout moment, l’utilisateur peut déposer un montant additionnel dans son portefeuille, ou retirer une partie ou la totalité du montant qui s’y trouve.
 
-Pour commencer à échanger des tôks contre des dollars canadiens (CAD), ou vice versa, sur le Stôk-Marquette l’utilisateur doit répondre aux deux questions suivantes :
+Pour commencer à échanger des tôks contre des dollars canadiens (CAD), ou vice versa, sur le $tôkEx l’utilisateur doit répondre aux deux questions suivantes :
 
 1) À combien estimez-vous la valeur de 1 CAD (en tôks) ?  
 2) Quel est votre degré de certitude (0-100%) sur votre estimation de la valeur du CAD ?
 
-Le Stôk-Marquette fournit à l’utilisateur toutes les informations nécessaires, tel que l’historique du prix du marché, pour qu’il puisse répondre à ces questions de manière aussi éclairée que possible. L’algorithme du Stôk-Marquette s’affaire, pour le compte de l’utilisateur, à acheter des CAD (en tôks) lorsque le prix du marché est inférieur à son estimation et à vendre des CAD (contre des tôks) lorsque le prix du marché est supérieur à son estimation. La vitesse à laquelle l’algorithme du Stôk-Marquette achète ou vend, pour le compte de l’utilisateur, est d’autant plus élevée que l’écart entre le prix du marché et son estimation est important. La vitesse d’achat ou de vente de l’algorithme est également pondérée par le degré de certitude de l’utilisateur sur son estimation de la valeur du CAD. 
+Le $tôkEx fournit à l’utilisateur toutes les informations nécessaires, tel que l’historique du prix du marché, pour qu’il puisse répondre à ces questions de manière aussi éclairée que possible. L’algorithme du $tôkEx s’affaire, pour le compte de l’utilisateur, à acheter des CAD (en tôks) lorsque le prix du marché est inférieur à son estimation et à vendre des CAD (contre des tôks) lorsque le prix du marché est supérieur à son estimation. La vitesse à laquelle l’algorithme du $tôkEx achète ou vend, pour le compte de l’utilisateur, est d’autant plus élevée que l’écart entre le prix du marché et son estimation est important. La vitesse d’achat ou de vente de l’algorithme est également pondérée par le degré de certitude de l’utilisateur sur son estimation de la valeur du CAD. 
 
 En tout temps, l’utilisateur a la possibilité de modifier son estimation de la valeur du CAD et son degré de certitude sur cette estimation.
 
 #### 3.12.2 Règles spécifiques
 
-1) Le conseil d’administration détermine la sélection d’actifs fongibles échangés sur le Stôk-Marquette. Le conseil d’administration possède un portefeuille contenant un compte pour chacun des actifs fongibles qui sont échangés sur le Stôk-Marquette.
+1) Le conseil d’administration détermine la sélection d’actifs fongibles échangés sur le $tôkEx. Le conseil d’administration possède un portefeuille contenant un compte pour chacun des actifs fongibles qui sont échangés sur le $tôkEx.
 
-2) Les actifs fongibles autres que le tôk peuvent uniquement être échangés contre des tôks sur le Stôk-Marquette. Par exemple, le conseil d’administration pourrait autoriser les échanges tôks ↔ CAD et tôks ↔ USD, mais pas CAD ↔ USD.
+2) Les actifs fongibles autres que le tôk peuvent uniquement être échangés contre des tôks sur le $tôkEx. Par exemple, le conseil d’administration pourrait autoriser les échanges tôks ↔ CAD et tôks ↔ USD, mais pas CAD ↔ USD.
 
-3) Smoothop n’impose aucun frais pour l’utilisation du Stôk-Marquette.
+3) Smoothop n’impose aucun frais pour l’utilisation du $tôkEx.
 
 4) Un dépôt/retrait de monnaies traditionnelles (ex: CAD) dans/depuis le portefeuille d’un utilisateur ne peut être effectué qu’en argent comptant ou par virement bancaire.
 
-5) Les actions des compagnies qui possèdent des activités dans l’exploration ou l’extraction des combustibles fossiles, ainsi que dans la fabrication d’armes ne peuvent en aucun cas être échangées sur le Stôk-Marquette.
+5) Les actions des compagnies qui possèdent des activités dans l’exploration ou l’extraction des combustibles fossiles, ainsi que dans la fabrication d’armes ne peuvent en aucun cas être échangées sur le $tôkEx.
 
-6) Les actifs que les utilisateurs possèdent dans leur portefeuille sont conservés par Smoothop de façon appropriée afin de garantir leur sécurité et leur disponibilité sur demande. Les actifs qui appartiennent aux utilisateurs ne peuvent en aucun cas être utilisés (e.g. investis, placés en garantie, etc.) par l’Organisme. Entre d’autres mots, Smoothop a l’obligation envers les utilisateurs du Stôk-Marquette de conserver une réserve de 100% des actifs qui y sont déposés.
+6) Les actifs que les utilisateurs possèdent dans leur portefeuille sont conservés par Smoothop de façon appropriée afin de garantir leur sécurité et leur disponibilité sur demande. Les actifs qui appartiennent aux utilisateurs ne peuvent en aucun cas être utilisés (e.g. investis, placés en garantie, etc.) par l’Organisme. Entre d’autres mots, Smoothop a l’obligation envers les utilisateurs du $tôkEx de conserver une réserve de 100% des actifs qui y sont déposés.
 
-7) Il n’est pas possible d’établir un flot (voir Art. 3.7) avec un compte du Stôk-Marquette. Seuls les transferts sont permis entre un compte du Stôk-Marquette et un autre compte.
+7) Il n’est pas possible d’établir un flot (voir Art. 3.7) avec un compte du $tôkEx. Seuls les transferts sont permis entre un compte du $tôkEx et un autre compte.
 
 Proposition de modification
 
@@ -471,7 +474,7 @@ En tout temps, l’utilisateur a la possibilité de modifier son estimation de l
 
 ### La propriété
 
-Le système des tôks reconnaît la notion de propriété individuelle (propriété d’un membre) et la notion de propriété collective (propriété d’un comité sous la responsabilité directe de membres de la collectivité).
+Le système des tôks reconnaît la notion de propriété individuelle (propriété d’un membre) et la notion de propriété collective (propriété d’un comité administrée par des membres responsables du comité.
 
 [^1]:  Un actif fongible est un truc qui existe en plusieurs copies identiques et indiscernables. Les monnaies, les actions d’une compagnie ou un gramme d’or sont des exemples d’actifs fongibles. En contrepartie, une maison ou une œuvre d’art sont des exemples d’actifs non-fongibles.
 
