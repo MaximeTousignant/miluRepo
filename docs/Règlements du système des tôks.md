@@ -31,7 +31,7 @@ Proposition soumise à l’assemblée générale, le \[...\] 2027
 
 ## SECTION 1 Fondements
 
-### 1.1 L'existence du revenu universel minimum garanti
+### 1.1 Le revenu universel minimum garanti
 
 Le système des tôks est fondé sur le principe que chaque umain¹ reçoit un flot constant d’argent liquide entre sa naissance et sa mort. Le débit de ce flot est le même pour tous les umains à toutes les époques. Ce flot constant d'argent liquide distribué à chaque personne² vivante en tout temps se nomme le revenu universel minimum garanti.
 
@@ -43,27 +43,30 @@ Le système des tôks est fondé sur le principe que chaque umain¹ reçoit un f
 
 </small>
 
-### 1.2 Montant du revenu universel garanti
+### 1.2 Unités et symboles
 
-Le montant du revenu universel garanti est de 1 tôk par 15 jours.
+#### 1.2.1 L'unité de monnaie
 
-### 1.2.1 L'unité de monnaie
+Un tôk est la quantité d'argent liquide qu'une personne reçoit de son revenu universel en 15 jours.
 
-Un tôk correspond à la quantité d'argent liquide qu'une personne reçoit de son revenu universel en 15 jours.
-
-# 1.2.2
-
-<small>
+Ainsi, le flot du revenu universel coule en continue à la vitesse constante de **1 tôk par 15 jours**.
 
 
+### 1.3 Argent liquide et solde positif 
 
-</small>
 
-### 1.3 Un revenu minimum garanti
+### 1.4 Création et destruction
 
-Chaque personne est garandie de recevoir au minimum le revenu universel de 1 tôk par 15 jours entre sa naissance et sa mort, car cet argent liquide est créé.
 
-Le revenu universel est le seul et unique mécanisme de création de l'argent liquide dans le système des tôks.
+
+Ce flot coule en continu, de façon constante, à la vitesse du revenu universel qui est de 1 tôk par 15 jours.
+
+
+
+# 
+### 1.3 Un revenu *minimum* garanti
+
+Chaque personne est garantie de recevoir ce revenu *au minimum*, de sa naissance à sa mort, parce que cet argent liquide est **créé**. Le revenu universel est le seul et unique mécanisme de création de l'argent liquide dans le système des tôks.
 
 ### 1.4 La désintégration
 
