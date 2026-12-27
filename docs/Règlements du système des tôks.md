@@ -31,54 +31,49 @@ Proposition soumise à l’assemblée générale, le \[...\] 2027
 
 ## SECTION 1 Fondements
 
-### 1.1 Le revenu universel minimum garanti
+### 1.1 Le revenu universel
 
-Le système des tôks est fondé sur le principe que chaque umain¹ reçoit un flot constant d’argent liquide entre sa naissance et sa mort. Le débit de ce flot est le même pour tous les umains à toutes les époques. Ce flot constant d'argent liquide distribué à chaque personne² vivante en tout temps se nomme le revenu universel minimum garanti.
+Le système des tôks est fondé sur le principe que chaque umain reçoit un flot constant d’argent liquide entre sa naissance et sa mort. Le débit de ce flot est le même pour tous les umains à toutes les époques. Ce flot constant d'argent liquide distribué à chaque personne vivante en tout temps se nomme le revenu universel.
 
-<small>
+### 1.2 Les umains
 
-¹Umain : Individu de l'espèce umaine. Nous écrivons *umain* sans *h*, car le genre du mot humain n'est pas assez neutre (pas assez universel) pour le sens que l'on veut lui donner dans le présent document. En effet, le *h* d'*humain* renvoie aux *hommes* avec un grand *H*, ce qui exclut les *femmes* avec un grand *F* que l'on veut explicitement inclure dans la définition du mot umains.
+Dans le système des tôks, le mot umain désigne un individu de l'espèce umaine. Nous écrivons *umain* sans *h*, car le genre du mot humain n'est pas assez neutre (pas assez universel) pour le sens que l'on veut lui donner dans le présent document. En effet, le *h* d'*humain* renvoie aux *hommes* avec un grand *H*, ce qui exclut les *femmes* avec un grand *F* que l'on veut explicitement inclure dans l'expression "les umains".
 
-²Personne : Dans le système des tôks, le mot personne, qu'il soit suivi de physique ou moral, désigne uniquement un individu de l'espèce umaine. Personne = Umain.
+De même, le mot personne, qu'il soit suivi de physique ou moral, désigne uniquement un individu de l'espèce umaine.
 
-</small>
-
-### 1.2 Unités et symboles
-
-#### 1.2.1 L'unité de monnaie
-
-Un tôk est la quantité d'argent liquide qu'une personne reçoit de son revenu universel en 15 jours.
-
-Ainsi, le flot du revenu universel coule en continue à la vitesse constante de **1 tôk par 15 jours**.
+personne = umain
 
 
+### 1.3 Le tôk
 
+#### 1.3.1 L'unité de monnaie
 
+Le tôk est l'unité de monnaie dans le système des tôks. Un tôk correspond à la quantité d'argent liquide qu'une personne reçoit de son revenu universel en 15 jours.
 
-### 1.4 Création et destruction
+Le symbole officiel du tôk est formé de la lettre grecque tau traversée d’une barre verticale : <img src="figures/reglements-symbole-tok.svg" alt="symbole du tôk" style="height:1em;vertical-align:-0.12em;">.
 
+Le code à 3 caractères représentant le tôk dans le style de la norme [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html#:~:text=The%20first%20two%20letters%20of,and%20the%20D%20for%20dollar.) est : TOK
 
-### 1.3 Argent liquide et solde positif
+#### 1.3.2 La création
 
-L'argent liquide est la montant de tôks contenu dans un compte. Un actif auquel on attribue une valeur d'échange de 10 tôks a une valeur équivalente à 10 tôks. Cet actif ne constitue pas de l'argent liquide. Seuls les tôks sont de l'argent liquide.
+Chaque personne reçoit en continu le revenu universel de 1 tôk par quinzaine (15 jours) entre sa naissance et sa mort. Le revenu universel est le seul et unique mécanisme de création de l'argent liquide dans le système des tôks.
 
-Il n’est pas permis qu’un compte de tôks affiche un solde négatif.
+#### 1.3.3 La désintégration
+Les tôks se désintègrent en continu avec une demi-vie d'un demi-siècle (50 ans). La désintégration est le seul et unique mécanisme de destruction de l'argent liquide dans le système des tôks.
 
+### 1.4 Le compte de tôks
 
+Dans le système des tôks, un compte de tôks est un contenant d'argent liquide. Le montant d'argent liquide contenu dans un compte se mesure en tôks. Il n'est pas possible qu'un compte affiche un solde négatif en tôks. Le minium d'argent liquide dans un compte est zéro tôk.
 
-# 
-### 1.3 Un revenu *minimum* garanti
+### 1.5 Conversion des unités de temps
 
-Chaque personne est garantie de recevoir ce revenu *au minimum*, de sa naissance à sa mort, parce que cet argent liquide est **créé**. Le revenu universel est le seul et unique mécanisme de création de l'argent liquide dans le système des tôks.
+Pour les calculs des soldes de tôks impliquant différentes échelles de temps, les conventions suivantes sont utilisées :
 
-### 1.4 La désintégration
+- 1 jour = 86 400 secondes (avec la définition de la seconde du système international)
+- 1 an = 365,2421875 jours (année solaire keplérienne) = 365 jours + 5 heures + 48 minutes + 45 secondes
+- 1 mois = 1 an / 12 = 30 jours + 10 heures + 29 minutes + 3 secondes + 750 millisecondes
+- 1 quinzaine = 15 jours
 
-Comme toute chose précieuse, les tôks sont éphèmères. Les tôks se désintègrent en continu avec une demi-vie de 50 ans.
-
-La désintégration est le seul et unique mécanisme de destruction de l'argent liquide dans le système des tôks.
-
-
-> Réviser jusqu'ici
 
 
 ## SECTION 2 Un système d’opération en douceur
@@ -138,28 +133,22 @@ Dans ses règlements, le système des tôks doit traiter tous les umains équita
 Le système doit passivement tendre à réduire les inégalités.
 
 
-> Début chantier 
-
-## SECTION 3 Unités et Symboles
 
 
-### 1.1 Les unités du système international
+---
 
-Dans toutes les situations, le système des tôks se soumet entièrement aux définitions des unités du Système international (SI), qui définit sur des bases physiques la seconde, le mètre, le kilogramme, l'ampère, le kelvin, la mole et la candela.
+#### 2.x Les données de la population mondiale
 
-### 1.3 Symbole de la monnaie
+Pour pouvoir calculer la quantité totale de tous les tôks à un instant donné, il suffit de connaitre l'historique de la population mondiale. Plus l'estimation de la population mondiale est précise, meilleure est la précision du calcul de la quantité totale de tous les tôks.
 
-Le symbole officiel du tôk est formé de la lettre grecque tau traversée d’une barre verticale : ![][image2].
+#### 2.x Vérification de la somme
 
-Le code à 3 caractères représentant le tôk dans le style de la norme [ISO 4217](https://www.iso.org/iso-4217-currency-codes.html#:~:text=The%20first%20two%20letters%20of,and%20the%20D%20for%20dollar.) est : TOK
+Après chaque transaction dans le système des tôks, il faut vérifier que la somme de tous les tôks correspond au calcul de la quantité totale de tous les tôks.
 
-### 1.3 Conversion des unités de temps
+#### 2.x Versement du revenu universel
+Les membres de Smoothop reçoivent leur revenu universel dans leur compte principal. Le revenu universel des personnes non membres est versé dans la Réserve mondiale des tôks non réclamés.
 
-Pour les calculs des soldes de tôks impliquant différentes échelles de temps, les conventions suivantes sont utilisées :  
-1 jour \= 86400 secondes (avec la définition de la seconde du système international)  
-1 an \= 365.2421875 jours (année solaire keplerienne) \= 365 jours \+ 5 heures \+ 48 minutes \+ 45 secondes   
-1 mois \= 1 an / 12 \= 30 jours \+ 10 heures \+ 29 minutes \+ 3 secondes \+ 750 millisecondes  
-1 quinzaine \= 15 jours
+
 
 ### Notation des conversions d’unités
 
@@ -444,9 +433,7 @@ Le système des tôks reconnaît la notion de propriété individuelle (proprié
 
 [^2]:  Une monnaie conventionnelle
 
-[image1]: figures/smoothop_logo_wave_largetext_fr_darkmode.svg
-
-[image2]: figures/reglements-symbole-tok.png
+[image1]: figures/smoothop_logo_wave_largetext_fr_transparent.svg
 
 [image3]: figures/reglements-taux-formule.png
 

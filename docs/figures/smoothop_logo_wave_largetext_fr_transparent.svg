@@ -3,6 +3,13 @@
 <svg width="100%" height="100%" viewBox="0 0 2480 930" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
     <g id="Artboard1" transform="matrix(1.02268,0,0,1.05682,0,0)">
         <rect x="0" y="0" width="2425" height="880" style="fill:none;"/>
+        <style>
+            #tok-sym path, #smoothop path { fill: #151515; }
+            @media (prefers-color-scheme: dark) {
+                #tok-sym path { fill: #e1e1e1; }
+                #smoothop path { fill: #c627d1; }
+            }
+        </style>
         <g transform="matrix(0.977823,0,0,0.946237,700.505,793.729)">
             <g id="wave">
                 <path d="M0,-719.125C-306.927,-719.125 -674.138,-91.189 -674.138,-91.189L-411.131,-357.38C-71.892,-691.379 100.37,-448.604 -55.846,-270.891C-151.863,-164.13 -236.824,-91.189 -674.138,-91.189L-685.293,-0.334L122.317,-0.334C122.317,-0.334 157.327,-283.199 169.626,-383.363C210.852,-719.125 0,-719.125 0,-719.125" style="fill:rgb(0,172,220);fill-rule:nonzero;"/>

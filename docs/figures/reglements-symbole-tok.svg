@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="15 0 133 171" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:serif="http://www.serif.com/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <style>
+        path { fill: #151515; }
+        @media (prefers-color-scheme: dark) {
+            path { fill: #e1e1e1; }
+        }
+    </style>
+    <path id="Uni" d="M123.717,22.37L126.464,0L112.062,0L109.315,22.37L92.124,22.37L92.124,22.37L69.602,22.37L69.602,22.37L18.595,22.37L15.848,44.74L66.855,44.74L62.013,84.176C57.257,122.909 71.455,140.858 93.935,147.626L91.179,170.079L105.581,170.079L107.999,150.381C115.918,151.178 125.343,150.592 130.928,149.07L133.262,130.557C128.452,131.778 118.208,132.494 110.813,131.586C110.646,131.565 110.479,131.544 110.315,131.523L120.97,44.74L143.908,44.74L146.655,22.37L123.717,22.37ZM89.377,44.74L84.419,85.116C81.441,109.373 86.13,121.533 96.425,127.347L106.568,44.74L89.377,44.74Z"/>
+</svg>
