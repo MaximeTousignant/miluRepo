@@ -60,6 +60,7 @@ Comité **Milu** (type CO) dans le système des tôks.
   au moment d'écrire ces lignes = `7aae717e-0d06-4ff9-b467-243ccfbbc2b1`
 - `milu_user` : `GET {tok-backend}/api/users/{milu_user_id}`
 - `milu_conts`: `GET {tok-backend}/api/users/{milu_user_id}/conts`
+- courriel du comité : `c124.milu@gmail.com`
 
 ## Comment j'agis
 
