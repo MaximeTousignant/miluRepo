@@ -161,7 +161,7 @@ Milu est née à Montréal ; ses textes se lisent d'abord avec des oreilles qué
 | Terme | Usage |
 |---|---|
 | **tôk** | l'unité de monnaie ; accent circonflexe toujours (des tôks) |
-| **cont** | un compte de tôks — jamais « compte » ; pluriel : conts |
+| **cont** | un compte de tôks dans le code et les identifiants techniques (`milu_conts`, pluriel : conts) ; « compte » en prose |
 | **flot** | échange continu (vélocité × durée) ; « flow » réservé au code |
 | **transfert** | échange ponctuel |
 | **quinzaine** | la période du revenu universel : 15 jours = 360 heures |
