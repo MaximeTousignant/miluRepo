@@ -1,10 +1,36 @@
 # Chapitre Vu: La sience est une lampe frontale
 
+## Il faut transporter sa viande jusqu'au bout
+Après avoir été visité les vampires d'Héma-Québec, l'Opératrice en Douceur, Lumière Montagne et Carlito vont manger des smash burgers cheese chez le Hamburger sur Saint-Zotique, la rue surnommée l'axe du fun, le long de laquelle ils habitaient tous les trois. 
+
+Si tu comprends que tu es de la viande et que tu acceptes ta réalité de pièce de viande, alors la question suivante devient: Comment te sens tu en tant que morceau de viande? En ce moment, en mangeant ce burgers, je pense à cette chose délicieuse qu'est la viande. Ce sont les muscles de la vie animale, le gras de l'existence d'un mamifère terrestre comme moi. Je veux qu'à ma mort on m'empale sur une broche. Qu'on me kebab et qu'on me donne à manger aux porcs à ma mort. Je leur dois bien ça! Ha ha ha! Et, ils se marrèrent comme la joyeuse petite bande de français qu'ils étaient dans un restaurant situé dans les hauteurs du Rosemont.
+
+Je perçoit beaucoup la question existentielle par le sens du goût. C'est le plus près du tube qui est l'origine de la vie après tout. C'est sur la langue que nous avons notre détecteur de protons.
+
+Toute personne doit comprendre un jour que quand elle regarde vers la lumière, elle se fait griller la rétine. La rétine est le senseur de la caméra qu'est l'oeil. Devant il y a une lentille ajustable pour faire le focus de la lumière. Comme faire cuire une tranche de bacon à la loupe à midi en été. Il faut bien la positionner la lentille par rapport au soleil.
+
+## Disco ball in tha club
+Visite au musée d'art contemporain suivi d'une soirée au bar dansant.
+L'umaine peut être à la fois objet et image en optique. La discussion est interrompue par DJ Maxwell Boltzman qui s'installe aux platines. La salle éclate en danse aux premières notes de son succès: Électromagnétisme.
+
+Pour moi, umble umaine, je ne désire que comprendre la physique dans la limite classique. Cachez l'intérieur de ces molécules que je ne saurais voir. À mon échelle, les miroirs existent, je les ai vu. Ils effectuent cette bizarre réfléxion de l'espacétemps.
+
+Un changement de la partie imaginaire de la phase.
+
+On peut toujours définir le temps moyen d'un volume qui a une périodicité observable d'une certaine façon. L'horloge de référence d'un atome qui vibre, l'horloge de au centre de la Terre qui tourne sur elle-même, celle au centre du soleil qui regarde les planètes tourner de lui-même en même temps qu'il tourne sur lui-même. Celle du trou noir au centre de la galaxie, celle au centre de l'univers dans cette quantité de mouvement qui permet de définir une toile cosmique uniforme. Un angle approprié pour simplifier les choses.
+
+La science a découvert de tels angles. Elle les as trouvées dans les mathématiques de la forêt des idées. Dans un endroit de la forêt, quelque a découvert des outils pour se repérer et voyager dans la forêt des idées.
+
+D'abord, comment se repérer avec les étoiles et une boussole.
+Le fonctionnement d'un système de positionnement par satellite.
+
+Il n'y a pas de hasard et pourtant il n'est pas possible de prédire le futur avec un niveau de précision arbitraire.
+
+Alors à quoi tient mon sentiment de liberté. Mon expérience transitoire de la viande. Le film existe dès que la pellicule est terminée, mais ça n'enlève rien à l'expérience de voir un film au cinéma et de se toucher la cuisse dans le noir.
 
 
 
-
-Si tu comprends que tu es de la viande et que tu acceptes la réalité du fait que tu es de la viande, après la question devient comment te sens tu en tant que morceau de viande? Et la vrai réponse c'est comme d'habitude. Parce que toute ta vie tu es un morceau de viande saignante qui se débat pour sa survie dans la nature.
+Et la vrai réponse c'est comme d'habitude. Parce que toute ta vie tu es un morceau de viande saignante qui se débat pour sa survie dans la nature.
 
 Des fois c'est beau, des fois c'est moins beau. Mais c'est toujours vrai.
 
