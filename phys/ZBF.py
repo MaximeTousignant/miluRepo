@@ -635,7 +635,7 @@ class ZBF:
         self._zposition_x = -self._zposition_x
         self._zposition_y = -self._zposition_y
         self._Ex_imag = -self._Ex_imag
-        self._Ey_real = -self._Ey_real
+        self._Ey_imag = -self._Ey_imag
 
     def readBeamFile(self) -> tuple:
         """
