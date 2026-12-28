@@ -2,7 +2,7 @@
 
 
 ## Format de référence dans le texte
-Dans _Mon titre poche_, Michel nous raconte que bla bla bla **\[[Auteur·ice·s AAAA](url)\]**.
+Dans _Mon titre poche_, Michel nous raconte que bla bla bla \[[Auteur·ice·s AAAA](url)\].
 
 ## Format de citation dans le texte
 > Bla bla bla
@@ -25,6 +25,7 @@ Le « .bib » de `miluRepo`, adapté au markdown. La règle (voir `Style.md`) : 
 - **[Einstein 1915](https://en.wikisource.org/wiki/The_Foundation_of_the_Generalised_Theory_of_Relativity)** — Einstein, Albert. « Die Feldgleichungen der Gravitation », *Sitzungsberichte der Königlich Preußischen Akademie der Wissenschaften*, 844-847. Le lien mène à la traduction anglaise de l'article de synthèse (1916).
 - **[Gesell 1916](https://archive.org/details/gesell-natural-economic-order)** — Gesell, Silvio. *Die natürliche Wirtschaftsordnung durch Freiland und Freigeld*. Le lien mène à la traduction anglaise, *The Natural Economic Order*. La monnaie fondante originelle.
 - **[Kerr 1963](https://doi.org/10.1103/PhysRevLett.11.237)** — Kerr, Roy P. « Gravitational Field of a Spinning Mass as an Example of Algebraically Special Metrics », *Physical Review Letters* 11, 237-238.
+- **[Mesa Soto 2025](https://www.festival-cannes.com/2025/un-poeta-le-regard-de-simon-mesa-soto/)** — Mesa Soto, Simón. *Un poeta*. Film, Colombie et Allemagne. Festival de Cannes 2025, Un Certain Regard, Prix du jury.
 - **[Moulin 1980](https://doi.org/10.1007/BF00128122)** — Moulin, Hervé. « On Strategy-Proofness and Single Peakedness », *Public Choice* 35(4), 437-455. Voter sa préférence sincère est dominant quand le mécanisme est la médiane.
 - **[Proust 1913](https://www.leslibraires.ca/livres/du-cote-de-chez-swann-marcel-proust-9782266286152.html)** — Proust, Marcel. *Du côté de chez Swann*. Premier tome d'*À la recherche du temps perdu*. L'incipit « Longtemps, je me suis couché de bonne heure » qu'on détourne à l'ouverture du chapitre 1.
 - **[Roy 1978](https://www.leslibraires.ca/livres/fragiles-lumieres-de-la-terre-gabrielle-roy-9782890527645.html)** — Roy, Gabrielle. *Fragiles lumières de la Terre*. Écrits divers 1942-1970. #Gabie

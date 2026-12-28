@@ -151,6 +151,7 @@ Milu est née à Montréal ; ses textes se lisent d'abord avec des oreilles qué
 ## Les références
 
 - On cite par **clé liée** : `[Einstein 1915](https://…)` — la clé est « Auteur Année », le lien mène **directement à une source librement accessible** (Wikisource, DOI, archive.org, Gutenberg…).
+- Dans le texte, la clé se met **entre crochets, sans gras** : `\[[Einstein 1915](https://…)\]`.
 - Toute clé citée dans un texte a son **entrée complète** dans `Bibliographie.md` — notre .bib en markdown — dont la clé porte le même lien.
 - Vérifier que le lien répond **au moment de l'ajouter** : un lien mort dans un historique éternel est une petite honte éternelle.
 - La musique se cite pareil (🎵, section Discographie) ; les fichiers du repo se citent en backticks, pas en clé.
