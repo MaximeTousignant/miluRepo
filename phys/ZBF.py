@@ -90,29 +90,46 @@ class ZBF:
             return 1000.0
         raise ValueError(f"Units {self._units} not supported")
 
+    # Per-axis conventions:
+    #   xVar, yVar, zVar        scalar per axis
+    #   var   = (yVar, xVar)          numpy axis order, as shape = (ny, nx)
+    #   var3  = (zVar, yVar, xVar)    numpy axis order, as shape3 = (nz, ny, nx)
+    # A ZBF is a single transverse plane: z members are constants.
+
     @property
     def xIsPolarized(self) -> bool:
         """
-        Returns:
-            (bool): Has E-field in the x direction? Always True for a ZBF.
+        Has E-field in the x direction? Always True for a ZBF.
         """
         return True
 
     @property
     def yIsPolarized(self) -> bool:
         """
-        Returns:
-            (bool): Has E-field in the y direction?
+        Has E-field in the y direction?
         """
         return self._Ey is not None
 
     @property
     def zIsPolarized(self) -> bool:
         """
-        Returns:
-            (bool): Has E-field in the z direction? Always False for a ZBF (TEM approximation, see module docstring).
+        Has E-field in the z direction? Always False for a ZBF (TEM approximation, see module docstring).
         """
         return False
+
+    @property
+    def isPolarized(self) -> tuple[bool, bool]:
+        """
+        (yIsPolarized, xIsPolarized)
+        """
+        return self.yIsPolarized, self.xIsPolarized
+
+    @property
+    def isPolarized3(self) -> tuple[bool, bool, bool]:
+        """
+        (zIsPolarized, yIsPolarized, xIsPolarized)
+        """
+        return self.zIsPolarized, self.yIsPolarized, self.xIsPolarized
 
     @property
     def refractiveIndex(self) -> float:
@@ -131,50 +148,144 @@ class ZBF:
         return self._wavelength * self.beamUnitsToMillimeters * 1000.0
 
     @property
-    def sampleSize(self) -> int:
+    def xSampleSize(self) -> int:
         """
-        Note: If nx not equal ny, use shape instead.
+        Number of sampling points in the x direction (nx)
+        """
+        return self._nx
 
-        Returns:
-             (int): number of sampling points in one direction assuming equal sampling in x and y
+    @property
+    def ySampleSize(self) -> int:
         """
-        return self._nx  # assumes nx == ny
+        Number of sampling points in the y direction (ny)
+        """
+        return self._ny
+
+    @property
+    def zSampleSize(self) -> int:
+        """
+        Number of sampling points in the z direction. Always 1 for a ZBF (single plane).
+        """
+        return 1
 
     @property
     def shape(self) -> tuple[int, int]:
         """
-        Returns:
-             (int, int): ny, nx
+        (ny, nx), the shape of Ex and Ey
         """
-        return self._Ex.shape
+        return self.ySampleSize, self.xSampleSize
+
+    @property
+    def shape3(self) -> tuple[int, int, int]:
+        """
+        (nz, ny, nx)
+        """
+        return self.zSampleSize, self.ySampleSize, self.xSampleSize
+
+    @property
+    def xSpacing(self) -> float:
+        """
+        Distance in mm between sampling points in the x direction (dx)
+        """
+        return self._dx * self.beamUnitsToMillimeters
+
+    @property
+    def ySpacing(self) -> float:
+        """
+        Distance in mm between sampling points in the y direction (dy)
+        """
+        return self._dy * self.beamUnitsToMillimeters
+
+    @property
+    def zSpacing(self) -> float:
+        """
+        Distance in mm between sampling points in the z direction. Always 0 for a ZBF (single plane).
+        """
+        return 0.0
+
+    @property
+    def spacing(self) -> tuple[float, float]:
+        """
+        (dy, dx) in mm, e.g. np.gradient(zbf.Ex, *zbf.spacing)
+        """
+        return self.ySpacing, self.xSpacing
+
+    @property
+    def spacing3(self) -> tuple[float, float, float]:
+        """
+        (dz, dy, dx) in mm
+        """
+        return self.zSpacing, self.ySpacing, self.xSpacing
 
     @property
     def x(self) -> np.ndarray[tuple[int], np.dtype[np.float64]]:
         """
         Sample points positions in mm in the x direction
         """
-        return (np.arange(self._nx) - self._nx // 2) * self._dx * self.beamUnitsToMillimeters
+        return (np.arange(self._nx) - self._nx // 2) * self.xSpacing
 
     @property
     def y(self) -> np.ndarray[tuple[int], np.dtype[np.float64]]:
         """
         Sample points positions in mm in the y direction
         """
-        return (np.arange(self._ny) - self._ny // 2) * self._dy * self.beamUnitsToMillimeters
+        return (np.arange(self._ny) - self._ny // 2) * self.ySpacing
+
+    @property
+    def z(self) -> np.ndarray[tuple[int], np.dtype[np.float64]]:
+        """
+        Sample points positions in mm in the z direction. Always [0.0] for a ZBF (the plane itself).
+        """
+        return np.zeros(self.zSampleSize)
+
+    @property
+    def coordinates(self) -> tuple[np.ndarray, np.ndarray]:
+        """
+        (y, x) sample points positions in mm, e.g. np.meshgrid(*zbf.coordinates, indexing="ij")
+        """
+        return self.y, self.x
+
+    @property
+    def coordinates3(self) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """
+        (z, y, x) sample points positions in mm
+        """
+        return self.z, self.y, self.x
 
     @property
     def xWidth(self) -> float:
         """
         Window width in mm in the x direction
         """
-        return (self._nx-1) * self._dx * self.beamUnitsToMillimeters
+        return (self._nx - 1) * self.xSpacing
 
     @property
     def yWidth(self) -> float:
         """
         Window width in mm in the y direction
         """
-        return (self._ny - 1) * self._dy * self.beamUnitsToMillimeters
+        return (self._ny - 1) * self.ySpacing
+
+    @property
+    def zWidth(self) -> float:
+        """
+        Window width in mm in the z direction. Always 0 for a ZBF (single plane).
+        """
+        return 0.0
+
+    @property
+    def width(self) -> tuple[float, float]:
+        """
+        (yWidth, xWidth) in mm
+        """
+        return self.yWidth, self.xWidth
+
+    @property
+    def width3(self) -> tuple[float, float, float]:
+        """
+        (zWidth, yWidth, xWidth) in mm
+        """
+        return self.zWidth, self.yWidth, self.xWidth
 
     @property
     def Ex(self) -> np.ndarray[tuple[int, int], np.dtype[np.complex128]]:
@@ -380,12 +491,25 @@ class ZBF:
         self._scaleField(phaseShift)
 
     @property
-    def farfieldHalfAngle(self) -> tuple[float, float]:
+    def xHalfAngle(self) -> float:
         """
-        Returns:
-            (float, float): half-angle of divergence in radians in x, half-angle of divergence in radians in y
+        Far-field half-angle of divergence in radians in the x direction
         """
-        return self._theta_x, self._theta_y
+        return self._theta_x
+
+    @property
+    def yHalfAngle(self) -> float:
+        """
+        Far-field half-angle of divergence in radians in the y direction
+        """
+        return self._theta_y
+
+    @property
+    def halfAngle(self) -> tuple[float, float]:
+        """
+        (yHalfAngle, xHalfAngle) in radians
+        """
+        return self.yHalfAngle, self.xHalfAngle
 
     def _calculateFarfieldHalfAngle(self) -> tuple[float, float]:
         """
@@ -438,34 +562,67 @@ class ZBF:
         self._theta_y = float(2.0 * np.sqrt(var_y))
 
     @property
-    def distanceFromWaist(self) -> float:
+    def xDistanceFromWaist(self) -> float:
         """
-        Note:
-            If zposition_x not equal zposition_y, use zPosition instead.
-
-        Returns:
-            (float): distance from beam waist in mm
+        Distance in mm from the pilot beam waist in the x direction
         """
-        bu2mm = self.beamUnitsToMillimeters
-        return self._zposition_x * bu2mm  # assumes zposition_x == zposition_y
+        return self._zposition_x * self.beamUnitsToMillimeters
 
     @property
-    def zPosition(self) -> tuple[float, float]:
+    def yDistanceFromWaist(self) -> float:
         """
-        Returns:
-            (float, float): (distance from waist x in mm, distance from waist y in mm)
+        Distance in mm from the pilot beam waist in the y direction
         """
-        bu2mm = self.beamUnitsToMillimeters
-        return (self._zposition_x * bu2mm, self._zposition_y * bu2mm)
+        return self._zposition_y * self.beamUnitsToMillimeters
 
     @property
-    def pilotBeam(self) -> tuple[tuple[float, float], tuple[float, float]]:
+    def distanceFromWaist(self) -> tuple[float, float]:
         """
-        Returns:
-            ((float, float), (float, float)): (waist x in mm, rayleigh x in mm), (waist y in mm, rayleigh y in mm)
+        (yDistanceFromWaist, xDistanceFromWaist) in mm
         """
-        bu2mm = self.beamUnitsToMillimeters
-        return (self._waist_x * bu2mm, self._rayleigh_x * bu2mm), (self._waist_y * bu2mm, self._rayleigh_y * bu2mm)
+        return self.yDistanceFromWaist, self.xDistanceFromWaist
+
+    @property
+    def xWaist(self) -> float:
+        """
+        Pilot beam waist in mm in the x direction
+        """
+        return self._waist_x * self.beamUnitsToMillimeters
+
+    @property
+    def yWaist(self) -> float:
+        """
+        Pilot beam waist in mm in the y direction
+        """
+        return self._waist_y * self.beamUnitsToMillimeters
+
+    @property
+    def waist(self) -> tuple[float, float]:
+        """
+        (yWaist, xWaist) in mm
+        """
+        return self.yWaist, self.xWaist
+
+    @property
+    def xRayleigh(self) -> float:
+        """
+        Pilot beam Rayleigh range in mm in the x direction
+        """
+        return self._rayleigh_x * self.beamUnitsToMillimeters
+
+    @property
+    def yRayleigh(self) -> float:
+        """
+        Pilot beam Rayleigh range in mm in the y direction
+        """
+        return self._rayleigh_y * self.beamUnitsToMillimeters
+
+    @property
+    def rayleigh(self) -> tuple[float, float]:
+        """
+        (yRayleigh, xRayleigh) in mm
+        """
+        return self.yRayleigh, self.xRayleigh
 
     def setPilotBeam(self, zposition_mm):
         """
