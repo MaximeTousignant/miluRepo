@@ -202,14 +202,28 @@ def test_resample_sans_pilote(faisceau):
         faisceau(0.0, pilote=False).resampleWindow(64)
 
 
-def test_resample_reload_garde_le_pilote(faisceau):
-    """reload=True relit le fichier : le pilote posé par setPilotBeam ne doit pas être perdu en route."""
+def test_resample_reload_sans_pilote_dans_le_fichier(faisceau):
+    """reload=True relit le pilote du fichier ; s'il n'y en a pas, erreur claire et objet intact."""
     zbf = faisceau(0.0, pilote=False)  # le fichier n'a pas de pilote
     zbf.setPilotBeam(0.0)
-    pilote = (zbf.waist, zbf.rayleigh)
+    zbf.setTotalPower(2.0)
+    avant = {cle: (v.copy() if isinstance(v, np.ndarray) else v) for cle, v in vars(zbf).items()}
+    with pytest.raises(ValueError, match="Undefined pilot beam in .*setPilotBeam and writeBeamFile"):
+        zbf.resampleWindow(128, reload=True)
+    for cle, v in avant.items():
+        np.testing.assert_array_equal(getattr(zbf, cle), v)
+    zbf.resampleWindow(128)  # sans reload, le pilote posé par setPilotBeam sert
+    assert zbf.shape == (128, 128)
+
+
+def test_resample_reload_prend_le_pilote_du_fichier(faisceau):
+    """resampleWindow ne pose jamais le pilote : avec reload=True, c'est celui du fichier."""
+    zbf = faisceau(0.0)
+    fichier = (zbf.waist, zbf.rayleigh)
+    zbf.setPilotBeam(0.5 * ZRX)
+    assert zbf.distanceFromWaist != (0.0, 0.0)
     zbf.resampleWindow(128, reload=True)
-    assert np.all(np.isfinite(zbf.Ex))
-    assert (zbf.waist, zbf.rayleigh) == pilote
+    assert (zbf.waist, zbf.rayleigh, zbf.distanceFromWaist) == (*fichier, (0.0, 0.0))
 
 
 def test_resample_reload_aller_retour(faisceau):

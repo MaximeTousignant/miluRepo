@@ -911,26 +911,37 @@ class ZBF:
 
         Note:
             Extrapolates using the pilot beam. So the pilot beam needs to be set.
+            Never sets the pilot beam: with reload=True, the pilot beam is the one of the file.
 
         Args:
             newSampleSize (int): power of 2, min=32, max=8192
-            reload (bool, optional): reload from binary file before resampling? default=False
+            reload (bool, optional): reload from binary file before resampling? The total power is kept,
+                the pilot beam is the file's. default=False
+
+        Raises:
+            ValueError: undefined wavelength or pilot beam (in the file, if reload=True), invalid newSampleSize.
+                The object is left unchanged.
         """
-        if not self._wavelength:
-            raise ValueError("Undefined wavelength")
-
-        if not self._rayleigh_x or not self._rayleigh_y:
-            raise ValueError("Undefined rayleigh distance")
-
         newSampleSize = int(newSampleSize)
         if newSampleSize < 32 or newSampleSize > 8192 or newSampleSize.bit_count() != 1:
             raise ValueError("newSampleSize must be a power of 2, min 32 max 8192")
 
-        # Reload original file to allow multiple up and down resampling without loss of information
+        # Reload original file to allow multiple up and down resampling without loss of information.
+        # Checked on a fresh object first, so that a failing reload leaves self unchanged.
         if reload:
+            original = type(self)(self._filename)
+            if not original._wavelength:
+                raise ValueError(f"Undefined wavelength in {original._filename}")
+            if not (original._rayleigh_x > 0.0 and original._rayleigh_y > 0.0):
+                raise ValueError(f"Undefined pilot beam in {original._filename}: cannot reload it for resampling. "
+                                 f"Call setPilotBeam and writeBeamFile, or resample without reload.")
             totalPower = self.totalPower
-            self.__init__(self._filename)
+            self.__dict__.update(original.__dict__)
             self.setTotalPower(totalPower)
+        elif not self._wavelength:
+            raise ValueError("Undefined wavelength")
+        elif not (self._rayleigh_x > 0.0 and self._rayleigh_y > 0.0):
+            raise ValueError("Undefined pilot beam: call setPilotBeam first")
 
         # Save copy of old grid
         dx1 = self._dx
