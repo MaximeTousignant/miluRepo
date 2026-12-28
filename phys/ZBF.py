@@ -331,6 +331,18 @@ class ZBF:
     def _pixelArea_mm2(self) -> float:
         return self._dx * self._dy * self.beamUnitsToMillimeters ** 2
 
+    def _rescaleField(self, oldValue, newValue, name):
+        """
+        Scales the E-field so a quantity proportional to |E|² goes from oldValue to newValue.
+        """
+        if newValue < 0.0:
+            raise ValueError(f"{name} must be >= 0, got {newValue}")
+        if oldValue == 0.0:
+            if newValue == 0.0:
+                return
+            raise ValueError(f"Cannot set {name} to {newValue}: the E-field is zero")
+        self._scaleField(np.sqrt(newValue / oldValue))
+
     def _scaleField(self, scalingFactor):
         self._Ex *= scalingFactor
         if self._Ey is not None:
@@ -357,12 +369,12 @@ class ZBF:
         Sets total power in Watts
 
         Args:
-            newTotalPower (float): Total power in Watts
+            newTotalPower (float): Total power in Watts, >= 0
+
+        Raises:
+            ValueError: newTotalPower < 0, or newTotalPower > 0 for a zero E-field
         """
-        oldTotalPower = self.totalPower
-        if oldTotalPower == 0.0:
-            return
-        self._scaleField(np.sqrt(newTotalPower / oldTotalPower))
+        self._rescaleField(self.totalPower, newTotalPower, "total power")
 
     @property
     def irradiance(self):
@@ -383,12 +395,12 @@ class ZBF:
         Sets peak irradiance in Watts/mm²
 
         Args:
-            newPeakIrradiance (float): Max value in the irradiance in Watts/mm²
+            newPeakIrradiance (float): Max value in the irradiance in Watts/mm², >= 0
+
+        Raises:
+            ValueError: newPeakIrradiance < 0, or newPeakIrradiance > 0 for a zero E-field
         """
-        oldPeakIrradiance = self.peakIrradiance
-        if oldPeakIrradiance == 0.0:
-            return
-        self._scaleField(np.sqrt(newPeakIrradiance / oldPeakIrradiance))
+        self._rescaleField(self.peakIrradiance, newPeakIrradiance, "peak irradiance")
 
     @property
     def phase(self):
@@ -627,20 +639,31 @@ class ZBF:
         """
         return self.yRayleigh, self.xRayleigh
 
-    def setPilotBeam(self, zposition_mm):
+    def setPilotBeam(self, zposition_mm, reverse=False):
         """
         Sets the pilot beam (gaussian beam fit) parameters using far field calculation.
+        This is the only method that modifies the pilot beam after loading.
 
         Note:
             Automatically sets the correct phase reference (spherical or flat plane) for Zemax.
 
         Args:
-            zposition_mm (float | None): z position relative to the pilot beam waist in mm. If None, the z position is not updated.
+            zposition_mm (float | None): z position relative to the pilot beam waist in mm, after reversal if reverse=True.
+                If None, the z position is not updated (only its sign is flipped if reverse=True).
+            reverse (bool, optional): reverse the propagation direction: conjugates the E-field (on the flat phase
+                reference) and flips the sign of the z position. default=False
         """
         if not self._wavelength:
             raise ValueError("Undefined wavelength")
 
         self._sphericalPhaseShift(-1)
+
+        if reverse:
+            self._Ex = self._Ex.conj()
+            if self._Ey is not None:
+                self._Ey = self._Ey.conj()
+            self._zposition_x = -self._zposition_x
+            self._zposition_y = -self._zposition_y
 
         self._theta_x, self._theta_y = self._calculateFarfieldHalfAngle()  # needs phase referenced on flat plane
 
@@ -760,12 +783,11 @@ class ZBF:
     def reversePropagationDirection(self):
         """
         Takes the complex conjugate of the E-field and flips the sign of the zposition of the pilot beam.
+
+        Note:
+            Goes through setPilotBeam, so the waist and Rayleigh range are refitted from the far field.
         """
-        self._zposition_x = -self._zposition_x
-        self._zposition_y = -self._zposition_y
-        self._Ex = self._Ex.conj()
-        if self._Ey is not None:
-            self._Ey = self._Ey.conj()
+        self.setPilotBeam(None, reverse=True)
 
     def readBeamFile(self) -> tuple:
         """
@@ -884,7 +906,10 @@ class ZBF:
         Px = np.sum(np.square(np.abs(self._Ex)))
         Py = np.sum(np.square(np.abs(self._Ey))) if self._Ey is not None else 0.0
         Ptot = Px + Py
-        zbf_str += f"\nPolarization {100.0 * Px / Ptot:.1f} % in x, {100.0 * Py / Ptot:.1f} % in y"
+        if Ptot > 0.0:
+            zbf_str += f"\nPolarization {100.0 * Px / Ptot:.1f} % in x, {100.0 * Py / Ptot:.1f} % in y"
+        else:
+            zbf_str += "\nPolarization undefined (zero E-field)"
         zbf_str += f"\nPilot Beam in X: Waist = {self._waist_x * bu2mm} mm, Rayleigh Range = {self._rayleigh_x * bu2mm} mm, Z Position = {self._zposition_x * bu2mm} mm"
         zbf_str += f"\nPilot Beam in Y: Waist = {self._waist_y * bu2mm} mm, Rayleigh Range = {self._rayleigh_y * bu2mm} mm, Z Position = {self._zposition_y * bu2mm} mm"
         zbf_str += f"\nReceiver efficiency = {self._receiverEfficiency}, System efficiency = {self._systemEfficiency}"
