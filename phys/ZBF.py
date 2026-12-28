@@ -40,11 +40,10 @@ class ZBF:
     def __init__(self, filename: Path | str):
         self._filename = Path(filename).expanduser().resolve()
         (version, nx, ny, isPolarized, units, dx, dy, zposition_x, rayleigh_x, waist_x, zposition_y, rayleigh_y, waist_y,
-         wavelength, index, receiverEfficiency, systemEfficiency, Ex_real, Ex_imag, Ey_real, Ey_imag) = self.readBeamFile()
+         wavelength, index, receiverEfficiency, systemEfficiency, Ex, Ey) = self.readBeamFile()
         self._version: int = version
         self._nx: int = nx
         self._ny: int = ny
-        self._isPolarized: bool = isPolarized
         self._units: int = units
         self._dx: float = dx
         self._dy: float = dy
@@ -64,10 +63,8 @@ class ZBF:
             self._theta_y: float = np.arctan(self._waist_y / self._rayleigh_y)
         self._receiverEfficiency: float = receiverEfficiency
         self._systemEfficiency: float = systemEfficiency
-        self._Ex_real = np.asarray(Ex_real)
-        self._Ex_imag = np.asarray(Ex_imag)
-        self._Ey_real = np.asarray(Ey_real)
-        self._Ey_imag = np.asarray(Ey_imag)
+        self._Ex: np.ndarray = Ex  # complex128, shape (ny, nx)
+        self._Ey: np.ndarray = Ey  # complex128, shape (ny, nx), zeros if not polarized
 
     @property
     def name(self) -> str:
@@ -99,7 +96,7 @@ class ZBF:
         Returns:
             (bool): Has E-field in the y direction?
         """
-        return self._isPolarized
+        return bool(np.any(self._Ey))
 
     @property
     def refractiveIndex(self) -> float:
@@ -133,7 +130,7 @@ class ZBF:
         Returns:
              (int, int): ny, nx
         """
-        return self._Ex_real.shape
+        return self._Ex.shape
 
     @property
     def x(self) -> np.ndarray[tuple[int], np.dtype[np.float64]]:
@@ -164,18 +161,18 @@ class ZBF:
         return (self._ny - 1) * self._dy * self.beamUnitsToMillimeters
 
     @property
-    def Ex(self) -> np.ndarray[tuple[int, int], np.dtype[np.float64]]:
+    def Ex(self) -> np.ndarray[tuple[int, int], np.dtype[np.complex128]]:
         """
-        Complex E-field in x
+        Complex E-field in x (a copy)
         """
-        return self._Ex_real + 1j * self._Ex_imag
+        return self._Ex.copy()
 
     @property
-    def Ey(self) -> np.ndarray[tuple[int, int], np.dtype[np.float64]]:
+    def Ey(self) -> np.ndarray[tuple[int, int], np.dtype[np.complex128]]:
         """
-        Complex E-field in y
+        Complex E-field in y (a copy)
         """
-        return self._Ey_real + 1j * self._Ey_imag
+        return self._Ey.copy()
 
     @property
     def Ez(self) -> np.ndarray[tuple[int, int], np.dtype[np.complex128]]:
@@ -192,6 +189,21 @@ class ZBF:
         return [self.Ex, self.Ey, self.Ez]
 
     @property
+    def _intensity(self) -> np.ndarray:
+        """
+        |Ex|² + |Ey|² per sample, in Watts
+        """
+        return np.square(np.abs(self._Ex)) + np.square(np.abs(self._Ey))
+
+    @property
+    def _pixelArea_mm2(self) -> float:
+        return self._dx * self._dy * self.beamUnitsToMillimeters ** 2
+
+    def _scaleField(self, scalingFactor):
+        self._Ex *= scalingFactor
+        self._Ey *= scalingFactor
+
+    @property
     def totalPower(self) -> float:
         """
         Total power in Watts
@@ -205,8 +217,7 @@ class ZBF:
             n_medium: Refractive index of the medium
             Z_0: Impedance of free space =  376.73031341259 Ohms
         """
-        return np.sum(np.square(self._Ex_real) + np.square(self._Ex_imag)
-                      + np.square(self._Ey_real) + np.square(self._Ey_imag))
+        return np.sum(self._intensity)
 
     def setTotalPower(self, newTotalPower):
         """
@@ -218,20 +229,14 @@ class ZBF:
         oldTotalPower = self.totalPower
         if oldTotalPower == 0.0:
             return
-        scalingFactor = np.sqrt(newTotalPower / oldTotalPower)
-        self._Ex_real *= scalingFactor
-        self._Ex_imag *= scalingFactor
-        self._Ey_real *= scalingFactor
-        self._Ey_imag *= scalingFactor
+        self._scaleField(np.sqrt(newTotalPower / oldTotalPower))
 
     @property
     def irradiance(self):
         """
         Irradiance, the Poynting vector norm, in Watts/mm²
         """
-        pixelSquare_mm2 = self._dx * self._dy * self.beamUnitsToMillimeters ** 2
-        return (np.square(self._Ex_real) + np.square(self._Ex_imag)
-                + np.square(self._Ey_real) + np.square(self._Ey_imag)) / pixelSquare_mm2
+        return self._intensity / self._pixelArea_mm2
 
     @property
     def peakIrradiance(self) -> float:
@@ -250,11 +255,7 @@ class ZBF:
         oldPeakIrradiance = self.peakIrradiance
         if oldPeakIrradiance == 0.0:
             return
-        scalingFactor = np.sqrt(newPeakIrradiance / oldPeakIrradiance)
-        self._Ex_real *= scalingFactor
-        self._Ex_imag *= scalingFactor
-        self._Ey_real *= scalingFactor
-        self._Ey_imag *= scalingFactor
+        self._scaleField(np.sqrt(newPeakIrradiance / oldPeakIrradiance))
 
     @property
     def phase(self):
@@ -264,15 +265,9 @@ class ZBF:
         Note:
              For mixed polarization field, the phase is the intensity-weighted phasor average
         """
-        if not self._isPolarized:
-            return np.arctan2(self._Ex_imag, self._Ex_real)
-        else:
-            # Intensity-weighted phasor average
-            phi_x = np.arctan2(self._Ex_imag, self._Ex_real)
-            phi_y = np.arctan2(self._Ey_imag, self._Ey_real)
-            Ix = np.square(self._Ex_real) + np.square(self._Ex_imag)
-            Iy = np.square(self._Ey_real) + np.square(self._Ey_imag)
-        return np.angle(Ix * np.exp(1j * phi_x) + Iy * np.exp(1j * phi_y))
+        # Intensity-weighted phasor average: |E|² exp(j arg E) = |E| E
+        # Reduces to arg(Ex) when Ey = 0
+        return np.angle(np.abs(self._Ex) * self._Ex + np.abs(self._Ey) * self._Ey)
 
     @staticmethod
     def _getIrradianceMask(irr, cutoff):
@@ -294,15 +289,13 @@ class ZBF:
         # Get values
         polarization = polarization.casefold()
         title_suffix = ""
-        if not self._isPolarized or polarization == "x":
-            pixelSquare_mm2 = self._dx * self._dy * self.beamUnitsToMillimeters ** 2
-            irr =  (np.square(self._Ex_real) + np.square(self._Ex_imag)) / pixelSquare_mm2
-            phi = np.arctan2(self._Ex_imag, self._Ex_real)
+        if not self.isPolarized or polarization == "x":
+            irr = np.square(np.abs(self._Ex)) / self._pixelArea_mm2
+            phi = np.angle(self._Ex)
             title_suffix = " - X Polarization"
         elif polarization == "y":
-            pixelSquare_mm2 = self._dx * self._dy * self.beamUnitsToMillimeters ** 2
-            irr = (np.square(self._Ey_real) + np.square(self._Ey_imag)) / pixelSquare_mm2
-            phi = np.arctan2(self._Ey_imag, self._Ey_real)
+            irr = np.square(np.abs(self._Ey)) / self._pixelArea_mm2
+            phi = np.angle(self._Ey)
             title_suffix = " - Y Polarization"
         elif polarization == "xy":
             irr = self.irradiance
@@ -337,9 +330,10 @@ class ZBF:
         plt.tight_layout()
         plt.show()
 
-    def _flatToSpericalPhaseShift(self):
+    def _sphericalPhaseShift(self, sign):
         """
-        If |z| > zR, multiplies by exp(j k r² / (2 R(z)) to change the phase reference from flat (cartesian) plane to spherical surface.
+        If |z| > zR, multiplies by exp(sign j k r² / (2 R(z)) to change the phase reference:
+        sign=+1 from flat (cartesian) plane to spherical surface, sign=-1 from spherical surface to flat plane.
 
         Note:
             To get a smoother phase profile, Zemax references the phase to a sphere instead of a flat plane when outside the rayleigh range.
@@ -352,52 +346,13 @@ class ZBF:
         phaseShift = 1.0
         if self._rayleigh_x > 0.0 and np.abs(self._zposition_x) > self._rayleigh_x:
             invRz_x = self._zposition_x / (self._zposition_x ** 2 + self._rayleigh_x ** 2)
-            phaseShift *= np.exp(1j * 0.5 * k * invRz_x * np.square(X))
+            phaseShift *= np.exp(sign * 1j * 0.5 * k * invRz_x * np.square(X))
 
         if self._rayleigh_y > 0.0 and np.abs(self._zposition_y) > self._rayleigh_y:
             invRz_y = self._zposition_y / (self._zposition_y ** 2 + self._rayleigh_y ** 2)
-            phaseShift *= np.exp(1j * 0.5 * k * invRz_y * np.square(Y))
+            phaseShift *= np.exp(sign * 1j * 0.5 * k * invRz_y * np.square(Y))
 
-        if not np.all(phaseShift == 1.0):
-            Ex = self.Ex * phaseShift
-            self._Ex_real = Ex.real
-            self._Ex_imag = Ex.imag
-
-            if self._isPolarized:
-                Ey = self.Ey * phaseShift
-                self._Ey_real = Ey.real
-                self._Ey_imag = Ey.imag
-
-    def _sphericalToFlatPhaseShift(self):
-        """
-        If |z| > zR, multiplies by exp(-j k r² / (2 R(z)) to change the phase reference from spherical surface to flat (cartesian) plane.
-
-        Note:
-            To get a smoother phase profile, Zemax references the phase to a sphere instead of a flat plane when outside the rayleigh range.
-        """
-        k = 2.0 * np.pi / self._wavelength
-        x = (np.arange(self._nx) - self._nx // 2) * self._dx
-        y = (np.arange(self._ny) - self._ny // 2) * self._dy
-        X, Y = np.meshgrid(x, y)
-
-        phaseShift = 1.0
-        if self._rayleigh_x > 0.0 and np.abs(self._zposition_x) > self._rayleigh_x:
-            invRz_x = self._zposition_x / (self._zposition_x ** 2 + self._rayleigh_x ** 2)
-            phaseShift *= np.exp(-1j * 0.5 * k * invRz_x * np.square(X))
-
-        if self._rayleigh_y > 0.0 and np.abs(self._zposition_y) > self._rayleigh_y:
-            invRz_y = self._zposition_y / (self._zposition_y ** 2 + self._rayleigh_y ** 2)
-            phaseShift *= np.exp(-1j * 0.5 * k * invRz_y * np.square(Y))
-
-        if not np.all(phaseShift == 1.0):
-            Ex = self.Ex * phaseShift
-            self._Ex_real = Ex.real
-            self._Ex_imag = Ex.imag
-
-            if self._isPolarized:
-                Ey = self.Ey * phaseShift
-                self._Ey_real = Ey.real
-                self._Ey_imag = Ey.imag
+        self._scaleField(phaseShift)
 
     @property
     def farfieldHalfAngle(self) -> tuple[float, float]:
@@ -418,10 +373,10 @@ class ZBF:
             (float, float): theta_x in radians, theta_y in radians
         """
         # Step 1: 2D FFT to get far-field irradiance
-        Ex_ff = np.fft.fftshift(np.fft.fft2(np.fft.ifftshift(self.Ex.T), s=(self._ny, self._nx)))
+        Ex_ff = np.fft.fftshift(np.fft.fft2(np.fft.ifftshift(self._Ex.T), s=(self._ny, self._nx)))
         I_ff = np.abs(Ex_ff) ** 2
-        if self._isPolarized:
-            Ey_ff = np.fft.fftshift(np.fft.fft2(np.fft.ifftshift(self.Ey.T), s=(self._ny, self._nx)))
+        if self.isPolarized:
+            Ey_ff = np.fft.fftshift(np.fft.fft2(np.fft.ifftshift(self._Ey.T), s=(self._ny, self._nx)))
             I_ff += np.abs(Ey_ff) ** 2
         I_ff /= np.max(I_ff)  # normalization for numerical accuracy
 
@@ -500,7 +455,7 @@ class ZBF:
         if not self._wavelength:
             raise ValueError("Undefined wavelength")
 
-        self._sphericalToFlatPhaseShift()
+        self._sphericalPhaseShift(-1)
 
         self._calculateFarfieldHalfAngle()  # needs phase referenced on flat plane
 
@@ -522,7 +477,7 @@ class ZBF:
             self._waist_y = 0.0
             self._rayleigh_y = 0.0
 
-        self._flatToSpericalPhaseShift()
+        self._sphericalPhaseShift(+1)
 
     def resampleWindow(self, newSampleSize, reload=False):
         """
@@ -578,14 +533,12 @@ class ZBF:
             return interp((Y2, X2))
         
         rescaleFactor = np.sqrt(self._dx * self._dy / (dx1 * dy1))  # E_ZBF = E_rms sqrt(dx * dy * n_medium / Z_0)
-        self._Ex_real = interpolate2d(x1, y1, self._Ex_real, x, y) * rescaleFactor
-        self._Ex_imag = interpolate2d(x1, y1, self._Ex_imag, x, y) * rescaleFactor
-        if self._isPolarized:
-            self._Ey_real = interpolate2d(x1, y1, self._Ey_real, x, y) * rescaleFactor
-            self._Ey_imag = interpolate2d(x1, y1, self._Ey_imag, x, y) * rescaleFactor
+        isPolarized = self.isPolarized
+        self._Ex = interpolate2d(x1, y1, self._Ex, x, y) * rescaleFactor
+        if isPolarized:
+            self._Ey = interpolate2d(x1, y1, self._Ey, x, y) * rescaleFactor
         else:
-            self._Ey_real = np.zeros(self.shape)
-            self._Ey_imag = np.zeros(self.shape)
+            self._Ey = np.zeros(self.shape, dtype=np.complex128)
 
         # Calculate gaussian beam approximation
         # Note: We ignore the constant phase term (Gouy phase + jkz) and instead match that of the real beam in (0,0)
@@ -606,36 +559,28 @@ class ZBF:
         cutoff = np.exp(-2.0)
         blendPower = 10.0  # higher blend power corresponds to shaper cutoff
 
-        Ix = np.square(self._Ex_real) + np.square(self._Ex_imag)
-        if np.any(Ix):
-            I0x = np.max(Ix)
-            phi0_x = np.arctan2(self._Ex_imag[self._ny // 2, self._nx // 2],
-                                self._Ex_real[self._ny // 2, self._nx // 2])
-            gEx = np.sqrt(I0x) * g * np.exp(1j * phi0_x)
-            irrMask = np.logical_not(self._getIrradianceMask(Ix, cutoff))
-            alpha = irrMask * (1.0 - Ix / (I0x * cutoff)) ** blendPower
-            self._Ex_real = (1.0 - alpha) * self._Ex_real + alpha * gEx.real
-            self._Ex_imag = (1.0 - alpha) * self._Ex_imag + alpha * gEx.imag
+        def blend(E):
+            I = np.square(np.abs(E))
+            if not np.any(I):
+                return E
+            I0 = np.max(I)
+            phi0 = np.angle(E[self._ny // 2, self._nx // 2])
+            gE = np.sqrt(I0) * g * np.exp(1j * phi0)
+            irrMask = np.logical_not(self._getIrradianceMask(I, cutoff))
+            alpha = irrMask * (1.0 - I / (I0 * cutoff)) ** blendPower
+            return (1.0 - alpha) * E + alpha * gE
 
-        Iy = np.square(self._Ey_real) + np.square(self._Ey_imag)
-        if np.any(Iy):
-            I0y = np.max(Iy)
-            phi0_y = np.arctan2(self._Ey_imag[self._ny // 2, self._nx // 2],
-                                self._Ey_real[self._ny // 2, self._nx // 2])
-            gEy = np.sqrt(I0y) * g * np.exp(1j * phi0_y)
-            irrMask = np.logical_not(self._getIrradianceMask(Iy, cutoff))
-            alpha = irrMask * (1.0 - Iy / (I0y * cutoff)) ** blendPower
-            self._Ey_real = (1.0 - alpha) * self._Ey_real + alpha * gEy.real
-            self._Ey_imag = (1.0 - alpha) * self._Ey_imag + alpha * gEy.imag
+        self._Ex = blend(self._Ex)
+        self._Ey = blend(self._Ey)
 
     def reversePropagationDirection(self):
         """
-        Flips the sign of the imaginary part of the E-field (pi-shift) and also of the zposition of the pilot beam.
+        Takes the complex conjugate of the E-field and flips the sign of the zposition of the pilot beam.
         """
         self._zposition_x = -self._zposition_x
         self._zposition_y = -self._zposition_y
-        self._Ex_imag = -self._Ex_imag
-        self._Ey_imag = -self._Ey_imag
+        self._Ex = self._Ex.conj()
+        self._Ey = self._Ey.conj()
 
     def readBeamFile(self) -> tuple:
         """
@@ -659,10 +604,8 @@ class ZBF:
             index (float): Index of refraction in the current medium
             receiverEfficiency (float): Receiver efficiency. Zero if fiber coupling is not computed
             systemEfficiency (float): System efficiency. Zero if fiber coupling is not computed.
-            Ex_real (np.ndarray): Electric field, real part, x direction
-            Ex_imag (np.ndarray): Electric field, imaginary part, x direction
-            Ey_real (np.ndarray): Electric field, real part, y direction
-            Ey_imag (np.ndarray): Electric field, imaginary part, y direction
+            Ex (np.ndarray): Complex electric field, x direction, complex128 of shape (ny, nx)
+            Ey (np.ndarray): Complex electric field, y direction, complex128 of shape (ny, nx), zeros if not polarized
         """
         with open(str(self._filename), "rb") as f:
             version = unpack("<i", f.read(4))[0]
@@ -684,26 +627,15 @@ class ZBF:
             receiverEfficiency = unpack("<d", f.read(8))[0]
             systemEfficiency = unpack("<d", f.read(8))[0]
             f.read(64)  # 8 empty doubles
-            rawx = [unpack("<d", f.read(8))[0] for x in range(2*nx*ny)]
+            # Image array: Ex real for point 1, Ex imaginary for point 1, Ex real for point 2, etc.
+            # Interleaved little-endian doubles (real, imag) are exactly the complex128 '<c16' layout.
+            Ex = np.frombuffer(f.read(16 * nx * ny), dtype="<c16").reshape(ny, nx).astype(np.complex128)
             if isPolarized:
-                rawy = [unpack("<d", f.read(8))[0] for y in range(2*nx*ny)]
+                Ey = np.frombuffer(f.read(16 * nx * ny), dtype="<c16").reshape(ny, nx).astype(np.complex128)
+            else:
+                Ey = np.zeros((ny, nx), dtype=np.complex128)
 
-        # Get Image array
-        # Ex Real Value for point 1;
-        # Ex Imaginary Value for point 1;
-        # Ex Real Value for point 2;
-        # Ex Imaginary Value for point 2, etc
-
-        Ex_real = np.asarray(rawx[0::2]).reshape(ny,nx)
-        Ex_imag = np.asarray(rawx[1::2]).reshape(ny,nx)
-        if isPolarized:
-            Ey_real = np.asarray(rawy[0::2]).reshape(ny,nx)
-            Ey_imag = np.asarray(rawy[1::2]).reshape(ny,nx)
-        else:
-            Ey_real = np.zeros((ny,nx))
-            Ey_imag = np.zeros((ny,nx))
-
-        return (version, nx, ny, isPolarized, units, dx, dy, zposition_x, rayleigh_x, waist_x, zposition_y, rayleigh_y, waist_y, wavelength, index, receiverEfficiency, systemEfficiency, Ex_real, Ex_imag, Ey_real, Ey_imag)
+        return (version, nx, ny, isPolarized, units, dx, dy, zposition_x, rayleigh_x, waist_x, zposition_y, rayleigh_y, waist_y, wavelength, index, receiverEfficiency, systemEfficiency, Ex, Ey)
 
     def writeBeamFile(self, newFilename=None):
         """
@@ -715,7 +647,7 @@ class ZBF:
 
         Ref: https://ansyshelp.ansys.com/public/account/secured?returnURL=%2Fpublic%2FViews%2FSecured%2FZemax%2Fv251%2Fen%2FOpticStudio_User_Guide%2FOpticStudio_Help%2Ftopics%2FZemax_Beam_File_ZBF_Binary_Format.html
         """
-        isPolarized = int(np.any(self._Ey_real) or np.any(self._Ey_imag))
+        isPolarized = int(self.isPolarized)
 
         if newFilename is None:
             newFilename = self._filename
@@ -746,18 +678,10 @@ class ZBF:
             # 8 unused doubles (64 bytes)
             f.write(b'\x00' * 64)
 
-            # Ex data
-            rawx = np.empty(2 * self._nx * self._ny, dtype="<f8")
-            rawx[0::2] = self._Ex_real.ravel()
-            rawx[1::2] = self._Ex_imag.ravel()
-            f.write(rawx.tobytes())
-
-            # Ey data if polarized
+            # Ex data, then Ey data if polarized: interleaved (real, imag) little-endian doubles
+            f.write(np.ascontiguousarray(self._Ex, dtype="<c16").tobytes())
             if isPolarized:
-                rawy = np.empty(2 * self._nx * self._ny, dtype="<f8")
-                rawy[0::2] = self._Ey_real.ravel()
-                rawy[1::2] = self._Ey_imag.ravel()
-                f.write(rawy.tobytes())
+                f.write(np.ascontiguousarray(self._Ey, dtype="<c16").tobytes())
 
             self._filename = Path(newFilename).expanduser().resolve()
             if not self._filename.exists():
@@ -772,8 +696,8 @@ class ZBF:
         zbf_str += f"\nSampling {self._nx}x{self._ny}, X Width = {self.xWidth:.6f} mm, Y Width = {self.yWidth:.6f} mm"
         zbf_str += f"\nBeam Wavelength is {self.wavelength:.6f} µm in the medium with Refractive Index {self._index:.4f}"
         zbf_str += f"\nPeak Irradiance = {self.peakIrradiance} W/mm², Total Power = {self.totalPower} W"
-        Px = np.sum(np.square(self._Ex_real) + np.square(self._Ex_imag))
-        Py = np.sum(np.square(self._Ey_real) + np.square(self._Ey_imag))
+        Px = np.sum(np.square(np.abs(self._Ex)))
+        Py = np.sum(np.square(np.abs(self._Ey)))
         Ptot = Px + Py
         zbf_str += f"\nPolarization {100.0 * Px / Ptot:.1f} % in x, {100.0 * Py / Ptot:.1f} % in y"
         zbf_str += f"\nPilot Beam in X: Waist = {self._waist_x * bu2mm} mm, Rayleigh Range = {self._rayleigh_x * bu2mm} mm, Z Position = {self._zposition_x * bu2mm} mm"
