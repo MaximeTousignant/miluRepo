@@ -178,6 +178,20 @@ class ZBF:
         return self._Ey_real + 1j * self._Ey_imag
 
     @property
+    def Ez(self) -> np.ndarray[tuple[int, int], np.dtype[np.complex128]]:
+        """
+        Complex E-field in z (zero: TEM approximation, see module docstring)
+        """
+        return np.zeros(self.shape, dtype=np.complex128)
+
+    @property
+    def E(self) -> list[np.ndarray[tuple[int, int], np.dtype[np.complex128]]]:
+        """
+        Complex E-field components [Ex, Ey, Ez]
+        """
+        return [self.Ex, self.Ey, self.Ez]
+
+    @property
     def totalPower(self) -> float:
         """
         Total power in Watts
