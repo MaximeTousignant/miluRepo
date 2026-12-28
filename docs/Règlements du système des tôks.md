@@ -1,4 +1,4 @@
-![Logo de Smoothop][image1]
+![Logo de Smoothop](figures/smoothop_logo_wave_largetext_fr_transparent.svg)
 
 ---
 # Règlements du système des tôks
@@ -433,7 +433,6 @@ Le système des tôks reconnaît la notion de propriété individuelle (proprié
 
 [^2]:  Une monnaie conventionnelle
 
-[image1]: figures/smoothop_logo_wave_largetext_fr_transparent.svg
 
 [image3]: figures/reglements-taux-formule.png
 
