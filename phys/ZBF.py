@@ -972,7 +972,7 @@ class ZBF:
             if np.abs(z) <= zR:
                 invRz = z / (z ** 2 + zR ** 2)
                 quadraticPhase = np.exp(-1j * 0.5 * k * invRz * r2)
-            return w0 / wz * np.exp(-r2 / wz ** 2) * quadraticPhase
+            return np.exp(-r2 / wz ** 2) * quadraticPhase  # amplitude 1 at r = 0: blend() scales it to the peak
 
         gx = gaussian(self._zposition_x, self._waist_x, self._rayleigh_x, np.square(X))
         gy = gaussian(self._zposition_y, self._waist_y, self._rayleigh_y, np.square(Y))
