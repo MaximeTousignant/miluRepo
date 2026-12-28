@@ -22,3 +22,8 @@ dependencies = [
 
 [tool.uv.sources]
 pytoks = { path = "../tokRepo", editable = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
