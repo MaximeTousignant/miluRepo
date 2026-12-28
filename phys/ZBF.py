@@ -91,12 +91,28 @@ class ZBF:
         raise ValueError(f"Units {self._units} not supported")
 
     @property
-    def isPolarized(self) -> bool:
+    def xIsPolarized(self) -> bool:
+        """
+        Returns:
+            (bool): Has E-field in the x direction? Always True for a ZBF.
+        """
+        return True
+
+    @property
+    def yIsPolarized(self) -> bool:
         """
         Returns:
             (bool): Has E-field in the y direction?
         """
         return self._Ey is not None
+
+    @property
+    def zIsPolarized(self) -> bool:
+        """
+        Returns:
+            (bool): Has E-field in the z direction? Always False for a ZBF (TEM approximation, see module docstring).
+        """
+        return False
 
     @property
     def refractiveIndex(self) -> float:
@@ -289,7 +305,7 @@ class ZBF:
 
         Args:
             title (str | None, optional): Title of the figure. If None, the title is the name of the file. default=None
-            polarization (str, optional): {'x', 'y', 'xy'} Field Polarization to display. If zbf.isPolarized=False, this argument is ignored and the 'x' option is displayed. default='xy'
+            polarization (str, optional): {'x', 'y', 'xy'} Field Polarization to display. If zbf.yIsPolarized=False, this argument is ignored and the 'x' option is displayed. default='xy'
         """
         # Get axes
         x = self.x
@@ -298,7 +314,7 @@ class ZBF:
         # Get values
         polarization = polarization.casefold()
         title_suffix = ""
-        if not self.isPolarized or polarization == "x":
+        if not self.yIsPolarized or polarization == "x":
             irr = np.square(np.abs(self._Ex)) / self._pixelArea_mm2
             phi = np.angle(self._Ex)
             title_suffix = " - X Polarization"
@@ -384,7 +400,7 @@ class ZBF:
         # Step 1: 2D FFT to get far-field irradiance
         Ex_ff = np.fft.fftshift(np.fft.fft2(np.fft.ifftshift(self._Ex.T), s=(self._ny, self._nx)))
         I_ff = np.abs(Ex_ff) ** 2
-        if self.isPolarized:
+        if self.yIsPolarized:
             Ey_ff = np.fft.fftshift(np.fft.fft2(np.fft.ifftshift(self._Ey.T), s=(self._ny, self._nx)))
             I_ff += np.abs(Ey_ff) ** 2
         I_ff /= np.max(I_ff)  # normalization for numerical accuracy
@@ -655,7 +671,7 @@ class ZBF:
 
         Ref: https://ansyshelp.ansys.com/public/account/secured?returnURL=%2Fpublic%2FViews%2FSecured%2FZemax%2Fv251%2Fen%2FOpticStudio_User_Guide%2FOpticStudio_Help%2Ftopics%2FZemax_Beam_File_ZBF_Binary_Format.html
         """
-        isPolarized = int(self.isPolarized)
+        isPolarized = int(self.yIsPolarized)
 
         if newFilename is None:
             newFilename = self._filename
