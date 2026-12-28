@@ -28,12 +28,191 @@ References:
 """
 
 
+from dataclasses import dataclass
 from pathlib import Path
 import numpy as np
 import scipy
 import matplotlib.pyplot as plt
 from scipy.odr import quadratic
 from struct import unpack, pack
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Ince-Gaussian modes
+#
+# Refs:
+#   M. A. Bandres and J. C. Gutiérrez-Vega, "Ince-Gaussian beams", Opt. Lett. 29, 144 (2004)
+#   M. A. Bandres and J. C. Gutiérrez-Vega, "Ince-Gaussian modes of the paraxial wave equation and stable
+#   resonators", J. Opt. Soc. Am. A 21, 873 (2004)
+#
+# Elliptic coordinates: x = f cosh(xi) cos(eta), y = f sinh(xi) sin(eta), with foci on the x axis at +-f,
+# f = w sqrt(ellipticity / 2) at a plane where the beam radius is w.
+# Transverse profile at a plane, curvature and Gouy phase removed:
+#   even ('e'):  C_p^m(i xi) C_p^m(eta) exp(-r²/w²),   0 <= m <= p, (p - m) even
+#   odd  ('o'):  S_p^m(i xi) S_p^m(eta) exp(-r²/w²),   1 <= m <= p, (p - m) even
+# ellipticity -> 0 gives Laguerre-Gaussian modes, ellipticity -> inf gives Hermite-Gaussian modes.
+# The p + 1 modes of order p span the same space as the Hermite-Gaussian modes of order p, for any ellipticity.
+# ---------------------------------------------------------------------------------------------------------------
+
+def inceGaussianModes(maxOrder: int) -> list[tuple[str, int, int]]:
+    """
+    All Ince-Gaussian mode indices up to maxOrder, as (parity, p, m) with parity 'e' (even) or 'o' (odd)
+    """
+    modes = []
+    for p in range(maxOrder + 1):
+        modes += [("e", p, m) for m in range(p % 2, p + 1, 2)]
+        modes += [("o", p, m) for m in range(2 - p % 2, p + 1, 2)]
+    return modes
+
+
+def incePolynomial(parity: str, p: int, m: int, ellipticity: float) -> tuple[np.ndarray, np.ndarray]:
+    """
+    Fourier series of the Ince polynomial C_p^m (parity 'e') or S_p^m (parity 'o'):
+        C_p^m(eta) = sum_j A_j cos(k_j eta),    S_p^m(eta) = sum_j A_j sin(k_j eta)
+
+    Solves the Ince equation y'' + ellipticity sin(2 eta) y' + (a - p ellipticity cos(2 eta)) y = 0 as an eigenvalue
+    problem on the coefficients; the series terminates exactly at k = p. Eigenvalues sorted ascending map to m.
+
+    Returns:
+        (np.ndarray, np.ndarray): wavenumbers k (int), coefficients A (float), with A at k = m positive
+    """
+    if parity == "e":
+        k = np.arange(p % 2, p + 1, 2)
+    elif parity == "o":
+        k = np.arange(2 - p % 2, p + 1, 2)
+    else:
+        raise ValueError("parity must be 'e' or 'o'")
+    if m not in k:
+        raise ValueError(f"Invalid Ince mode ({parity}, {p}, {m})")
+
+    # Substituting the series in the Ince equation, A_k cos(k eta) contributes
+    #   (eps/2)(k - p) A_k to cos((k + 2) eta)  and  -(eps/2)(k + p) A_k to cos((k - 2) eta)  (same for sin),
+    # with cos(-x) = cos(x), sin(-x) = -sin(x), sin(0) = 0.
+    index = {int(kj): j for j, kj in enumerate(k)}
+    T = np.zeros((k.size, k.size))
+    half = 0.5 * ellipticity
+    for col, kj in enumerate(k):
+        kj = int(kj)
+        if kj + 2 in index:
+            T[index[kj + 2], col] += half * (kj - p)
+        kd = kj - 2
+        if abs(kd) not in index:
+            continue
+        if kd < 0 and parity == "o":
+            T[index[-kd], col] += half * (kj + p)
+        else:
+            T[index[abs(kd)], col] += -half * (kj + p)
+
+    a, vectors = np.linalg.eig(np.diag(k.astype(float) ** 2) - T)
+    order = np.argsort(a.real)
+    A = vectors[:, order[index[m]]].real
+    A /= np.sign(A[index[m]]) * np.linalg.norm(A)
+    return k, A
+
+
+class _EllipticGrid:
+    """
+    Elliptic coordinates and Gaussian envelope on a grid, shared by all the modes of one basis
+    """
+    def __init__(self, X, Y, w, ellipticity):
+        f = w * np.sqrt(0.5 * ellipticity)
+        q = np.arccosh((X + 1j * Y) / f)  # f cosh(xi + i eta) = x + i y, xi >= 0
+        self.xi = q.real
+        self.eta = q.imag
+        self.envelope = np.exp(-(np.square(X) + np.square(Y)) / w ** 2)
+        self.ellipticity = ellipticity
+
+    def mode(self, parity, p, m):
+        """
+        Real Ince-Gaussian profile, normalized so that sum(u²) = 1 on the grid
+        """
+        k, A = incePolynomial(parity, p, m, self.ellipticity)
+        if parity == "e":
+            radial = sum(Aj * np.cosh(kj * self.xi) for kj, Aj in zip(k, A))
+            angular = sum(Aj * np.cos(kj * self.eta) for kj, Aj in zip(k, A))
+        else:
+            radial = sum(Aj * np.sinh(kj * self.xi) for kj, Aj in zip(k, A))
+            angular = sum(Aj * np.sin(kj * self.eta) for kj, Aj in zip(k, A))
+        u = radial * angular * self.envelope
+        return u / np.sqrt(np.sum(np.square(u)))
+
+
+@dataclass
+class InceGaussianFit:
+    """
+    Ince-Gaussian modal decomposition of a ZBF, see ZBF.fitInceGaussian.
+
+    Coefficients are at the ZBF plane (Gouy phase included) and in sqrt(W): |c|² is the power in the mode.
+    """
+    ellipticity: float
+    waist: float  # beam radius w in mm at the plane of the fitted fundamental Gaussian, shared by x and y
+    radiusOfCurvature: float  # wavefront radius of curvature R in mm of the fitted fundamental Gaussian, inf if flat
+    modes: list[tuple[str, int, int]]  # (parity, p, m)
+    xCoefficients: np.ndarray  # complex, one per mode
+    yCoefficients: np.ndarray | None  # None if the ZBF is not polarized in y
+    Ex: np.ndarray  # reconstructed E-field in x, same phase reference as ZBF.Ex
+    Ey: np.ndarray | None  # reconstructed E-field in y, same phase reference as ZBF.Ey
+    totalPower: float  # total power of the ZBF in Watts
+
+    @property
+    def coefficients(self) -> tuple[np.ndarray | None, np.ndarray]:
+        """
+        (yCoefficients, xCoefficients)
+        """
+        return self.yCoefficients, self.xCoefficients
+
+    @property
+    def modePower(self) -> np.ndarray:
+        """
+        Power in Watts in each mode, x and y components summed
+        """
+        power = np.square(np.abs(self.xCoefficients))
+        if self.yCoefficients is not None:
+            power = power + np.square(np.abs(self.yCoefficients))
+        return power
+
+    @property
+    def powerFraction(self) -> float:
+        """
+        Fraction of the ZBF total power captured by the modes
+        """
+        return float(np.sum(self.modePower) / self.totalPower)
+
+    @property
+    def concentration(self) -> float:
+        """
+        sum(P²) / sum(P)² over the mode powers: 1 for a single mode, 1/N for N equal modes
+        """
+        return _concentration(self.modePower)
+
+    def __str__(self):
+        lines = [f"Ince-Gaussian fit: ellipticity = {self.ellipticity:.4g}, w = {self.waist:.6g} mm, "
+                 f"R = {self.radiusOfCurvature:.6g} mm, "
+                 f"{len(self.modes)} modes, power captured = {100.0 * self.powerFraction:.2f} %, "
+                 f"concentration = {self.concentration:.3f}"]
+        for j in np.argsort(self.modePower)[::-1][:10]:
+            parity, p, m = self.modes[j]
+            lines.append(f"  IG^{parity}_{p},{m}: {100.0 * self.modePower[j] / self.totalPower:6.2f} %")
+        return "\n".join(lines)
+
+
+def _hermiteGaussRows(s, maxOrder):
+    """
+    Normalized Hermite functions phi_n(s) = H_n(s) exp(-s²/2) / sqrt(2^n n! sqrt(pi)), n = 0..maxOrder,
+    by stable recurrence, then normalized on the grid
+    """
+    rows = np.empty((maxOrder + 1, s.size))
+    rows[0] = np.exp(-0.5 * np.square(s))
+    if maxOrder > 0:
+        rows[1] = np.sqrt(2.0) * s * rows[0]
+    for n in range(1, maxOrder):
+        rows[n + 1] = np.sqrt(2.0 / (n + 1)) * s * rows[n] - np.sqrt(n / (n + 1)) * rows[n - 1]
+    return rows / np.linalg.norm(rows, axis=1, keepdims=True)
+
+
+def _concentration(modePower):
+    total = np.sum(modePower)
+    return float(np.sum(np.square(modePower)) / total ** 2) if total > 0.0 else 0.0
 
 
 class ZBF:
@@ -827,6 +1006,116 @@ class ZBF:
             Goes through setPilotBeam, so the waist and Rayleigh range are refitted from the far field.
         """
         self.setPilotBeam(None, reverse=True)
+
+    def fitInceGaussian(self, maxOrder=6, ellipticity=None) -> InceGaussianFit:
+        """
+        Decomposes the E-field on Ince-Gaussian modes up to maxOrder, Ex and Ey separately on the same basis.
+
+        Note:
+            The basis is built on a fundamental Gaussian (beam radius w and wavefront curvature R at the plane,
+            shared by x and y) fitted to maximize the power captured up to maxOrder, starting from the pilot beam
+            (w = sqrt(wx wy), mean curvature). Modes are centered on the grid, with their foci on the x axis.
+            The pilot beam must be set (from the file or setPilotBeam).
+
+        Args:
+            maxOrder (int, optional): highest mode order p. default=6
+            ellipticity (float | None, optional): ellipticity of the basis. If None, it is searched in [1e-2, 1e2]
+                to maximize the concentration of power in the fewest modes (the total captured power does not
+                depend on the ellipticity). default=None
+
+        Returns:
+            (InceGaussianFit): coefficients, reconstructed field and captured power
+        """
+        if not self._wavelength:
+            raise ValueError("Undefined wavelength")
+        if not (self._rayleigh_x > 0.0 and self._rayleigh_y > 0.0):
+            raise ValueError("Undefined pilot beam: call setPilotBeam first")
+        totalPower = self.totalPower
+        if totalPower == 0.0:
+            raise ValueError("Cannot fit a zero E-field")
+
+        x, y = self.x, self.y  # mm
+        Y, X = np.meshgrid(y, x, indexing="ij")
+        R2 = np.square(X) + np.square(Y)
+        k = 2.0 * np.pi / (self.wavelength * 1e-3)  # 1/mm in the medium
+
+        # Back to the flat phase reference: outside the Rayleigh range Zemax references the phase to the pilot
+        # sphere (see _sphericalPhaseShift). Inside, the flat-frame field carries exp(-j k r² / (2 R(z))).
+        toFlat = np.ones(self.shape, dtype=np.complex128)
+        invR0, w0z = [], []
+        for z, zR, w0, A2 in ((self.xDistanceFromWaist, self.xRayleigh, self.xWaist, np.square(X)),
+                              (self.yDistanceFromWaist, self.yRayleigh, self.yWaist, np.square(Y))):
+            invR = z / (z ** 2 + zR ** 2)
+            if np.abs(z) > zR:
+                toFlat = toFlat * np.exp(-1j * 0.5 * k * invR * A2)
+            invR0.append(invR)
+            w0z.append(w0 * np.sqrt(1.0 + (z / zR) ** 2))
+        flat = [self._Ex * toFlat] + ([self._Ey * toFlat] if self.yIsPolarized else [])
+
+        def uncurve(invR):
+            return np.exp(1j * 0.5 * k * invR * R2)
+
+        # Fundamental Gaussian of the basis: w and R maximize the power captured up to maxOrder. The captured power
+        # does not depend on the ellipticity, so it is computed on the separable Hermite-Gaussian basis.
+        # Start: pilot beam, w = sqrt(wx wy) and mean curvature. For a multimode beam the pilot beam from
+        # setPilotBeam (D4sigma) is wider in angle than the fundamental Gaussian, hence the fit.
+        orders = np.add.outer(np.arange(maxOrder + 1), np.arange(maxOrder + 1)) <= maxOrder
+
+        def captured(w, invR):
+            Hx = _hermiteGaussRows(np.sqrt(2.0) * x / w, maxOrder)
+            Hy = _hermiteGaussRows(np.sqrt(2.0) * y / w, maxOrder)
+            curve = uncurve(invR)
+            return sum(np.sum(np.square(np.abs(Hy @ (F * curve) @ Hx.T))[orders]) for F in flat)
+
+        wStart = float(np.sqrt(w0z[0] * w0z[1]))
+        phaseScale = 0.5 * k * wStart ** 2  # curvature as the phase at r = wStart, for a well-scaled search
+        start = np.array([0.0, phaseScale * 0.5 * (invR0[0] + invR0[1])])
+        result = scipy.optimize.minimize(
+            lambda v: -captured(wStart * np.exp(v[0]), v[1] / phaseScale), start, method="Nelder-Mead",
+            options={"xatol": 1e-6, "fatol": 1e-12 * totalPower, "initial_simplex": start + np.array([[0, 0], [0.2, 0], [0, 0.5]])})
+        w = float(wStart * np.exp(result.x[0]))
+        invR = float(result.x[1] / phaseScale)
+        components = [F * uncurve(invR) for F in flat]
+        modes = inceGaussianModes(maxOrder)
+
+        def project(eps):
+            grid = _EllipticGrid(X, Y, w, eps)
+            c = np.empty((len(components), len(modes)), dtype=np.complex128)
+            for j, mode in enumerate(modes):
+                u = grid.mode(*mode)
+                for i, G in enumerate(components):
+                    c[i, j] = np.vdot(u, G)
+            return c
+
+        def concentration(logEps):
+            return _concentration(np.sum(np.square(np.abs(project(10.0 ** logEps))), axis=0))
+
+        if ellipticity is None:
+            logGrid = np.linspace(-2.0, 2.0, 17)
+            scores = [concentration(le) for le in logGrid]
+            best = int(np.argmax(scores))
+            lo, hi = logGrid[max(best - 1, 0)], logGrid[min(best + 1, logGrid.size - 1)]
+            result = scipy.optimize.minimize_scalar(lambda le: -concentration(le), bounds=(lo, hi),
+                                                    method="bounded", options={"xatol": 1e-3})
+            logEps = result.x if -result.fun > scores[best] else logGrid[best]
+            ellipticity = float(10.0 ** logEps)
+        elif ellipticity <= 0.0:
+            raise ValueError("ellipticity must be > 0")
+
+        c = project(ellipticity)
+        grid = _EllipticGrid(X, Y, w, ellipticity)
+        fields = [np.zeros(self.shape, dtype=np.complex128) for _ in components]
+        for j, mode in enumerate(modes):
+            u = grid.mode(*mode)
+            for i in range(len(components)):
+                fields[i] += c[i, j] * u
+        back = uncurve(invR).conj() * toFlat.conj()  # to the ZBF phase reference
+        fields = [F * back for F in fields]
+
+        return InceGaussianFit(
+            ellipticity=float(ellipticity), waist=w, radiusOfCurvature=float(1.0 / invR) if invR else np.inf,
+            modes=modes, xCoefficients=c[0], yCoefficients=c[1] if self.yIsPolarized else None,
+            Ex=fields[0], Ey=fields[1] if self.yIsPolarized else None, totalPower=totalPower)
 
     def readBeamFile(self) -> tuple:
         """
