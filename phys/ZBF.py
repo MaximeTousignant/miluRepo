@@ -383,6 +383,45 @@ class ZBF:
         """
         return self._intensity / self._pixelArea_mm2
 
+    # Poynting vector S = Re(E x H*) with rms fields, in Watts/mm².
+    # Zemax POP (TEM approximation, see module docstring): H = (n / Z_0) z x E and Ez = 0,
+    # so S is along z and its norm is the irradiance; the transverse components are zero.
+
+    @property
+    def xPoynting(self) -> np.ndarray[tuple[int, int], np.dtype[np.float64]]:
+        """
+        Poynting vector in the x direction in Watts/mm². Always zero for a ZBF (TEM approximation).
+        """
+        return np.zeros(self.shape)
+
+    @property
+    def yPoynting(self) -> np.ndarray[tuple[int, int], np.dtype[np.float64]]:
+        """
+        Poynting vector in the y direction in Watts/mm². Always zero for a ZBF (TEM approximation).
+        """
+        return np.zeros(self.shape)
+
+    @property
+    def zPoynting(self) -> np.ndarray[tuple[int, int], np.dtype[np.float64]]:
+        """
+        Poynting vector in the z direction (propagation, z+) in Watts/mm². Equals the irradiance for a ZBF.
+        """
+        return self.irradiance
+
+    @property
+    def poynting(self) -> tuple[np.ndarray, np.ndarray]:
+        """
+        (yPoynting, xPoynting) in Watts/mm²
+        """
+        return self.yPoynting, self.xPoynting
+
+    @property
+    def poynting3(self) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """
+        (zPoynting, yPoynting, xPoynting) in Watts/mm²
+        """
+        return self.zPoynting, self.yPoynting, self.xPoynting
+
     @property
     def peakIrradiance(self) -> float:
         """
