@@ -33,7 +33,6 @@ from pathlib import Path
 import numpy as np
 import scipy
 import matplotlib.pyplot as plt
-from scipy.odr import quadratic
 from struct import unpack, pack
 
 
