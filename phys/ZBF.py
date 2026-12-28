@@ -535,10 +535,10 @@ class ZBF:
             (float, float): theta_x in radians, theta_y in radians
         """
         # Step 1: 2D FFT to get far-field irradiance
-        Ex_ff = np.fft.fftshift(np.fft.fft2(np.fft.ifftshift(self._Ex.T), s=(self._ny, self._nx)))
+        Ex_ff = np.fft.fftshift(np.fft.fft2(np.fft.ifftshift(self._Ex), s=(self._ny, self._nx)))
         I_ff = np.abs(Ex_ff) ** 2
         if self.yIsPolarized:
-            Ey_ff = np.fft.fftshift(np.fft.fft2(np.fft.ifftshift(self._Ey.T), s=(self._ny, self._nx)))
+            Ey_ff = np.fft.fftshift(np.fft.fft2(np.fft.ifftshift(self._Ey), s=(self._ny, self._nx)))
             I_ff += np.abs(Ey_ff) ** 2
         I_ff_max = np.max(I_ff)
         if I_ff_max <= 0.0:  # Handle zero power case
