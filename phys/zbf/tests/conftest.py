@@ -1,24 +1,21 @@
 """
-Outillage commun aux tests de ZBF.py.
+Outillage commun aux tests de zbf.
 
 Les fichiers ZBF de test sont écrits par `ecrire_zbf`, un écrivain indépendant de la classe ZBF : il suit la
 spécification binaire champ par champ avec `struct`, sans passer par le dtype '<c16' qu'utilise la classe.
 Ainsi, la lecture de ZBF est confrontée à une source qui ne partage pas son code.
 
-Convention de phase supposée par ZBF.py (et donc vérifiée ici pour sa cohérence interne, pas contre Zemax) :
+Convention de phase supposée par zbf (et donc vérifiée ici pour sa cohérence interne, pas contre Zemax) :
   - dans le repère plat, un faisceau gaussien porte exp(-j k r² / (2 R(z))) ;
   - hors de la zone de Rayleigh (|z| > zR), Zemax référence la phase à la sphère pilote : le champ stocké est
     le champ plat multiplié par exp(+j k r² / (2 R(z))), axe par axe.
 """
 
-import sys
 from pathlib import Path
 from struct import pack
 
 import numpy as np
 import pytest
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 # Un faisceau de référence : 1 µm, waists distincts en x et en y pour démasquer toute inversion d'axes.
 LAM = 1.0e-3  # mm, dans le milieu
@@ -62,7 +59,7 @@ def gaussien(nx, ny, dx, dy, w0x, w0y, z, lam=LAM, stocke=True):
 
 def ecrire_zbf(chemin, Ex, Ey=None, *, units=0, dx=DX, dy=DY, zx=0.0, zRx=0.0, wx=0.0, zy=0.0, zRy=0.0, wy=0.0,
                lam=LAM, index=1.0, recepteur=0.0, systeme=0.0, version=1, inutilises=(0, 0, 0, 0)):
-    """Écrit un fichier ZBF selon la spécification binaire, sans rien emprunter à ZBF.py."""
+    """Écrit un fichier ZBF selon la spécification binaire, sans rien emprunter à zbf."""
     Ex = np.asarray(Ex, dtype=complex)
     ny, nx = Ex.shape
 
@@ -88,7 +85,7 @@ def ecrire_zbf(chemin, Ex, Ey=None, *, units=0, dx=DX, dy=DY, zx=0.0, zRx=0.0, w
 @pytest.fixture
 def fabrique(tmp_path):
     """fabrique(Ex, Ey=None, nom=..., **entete) -> ZBF lu depuis un fichier écrit par ecrire_zbf."""
-    from ZBF import ZBF
+    from zbf import ZBF
 
     compteur = iter(range(10 ** 6))
 

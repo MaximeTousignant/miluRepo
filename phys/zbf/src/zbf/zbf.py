@@ -31,8 +31,9 @@ References:
 from dataclasses import dataclass
 from pathlib import Path
 import numpy as np
-import scipy
-import matplotlib.pyplot as plt
+import scipy.interpolate
+import scipy.ndimage
+import scipy.optimize
 from struct import unpack, pack
 
 
@@ -646,7 +647,12 @@ class ZBF:
         Args:
             title (str | None, optional): Title of the figure. If None, the title is the name of the file. default=None
             polarization (str, optional): {'x', 'y', 'xy'} Field Polarization to display. If zbf.yIsPolarized=False, this argument is ignored and the 'x' option is displayed. default='xy'
+
+        Note:
+            Needs matplotlib: pip install "zbf[plot]"
         """
+        import matplotlib.pyplot as plt
+
         # Get axes
         x = self.x
         y = self.y

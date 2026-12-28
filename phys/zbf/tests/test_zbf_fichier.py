@@ -18,15 +18,15 @@ def motif(nx, ny):
 
 
 def test_import_sans_avertissement():
-    """ZBF.py ne doit rien importer de déprécié (scipy.odr disparaît avec SciPy 1.19)."""
+    """zbf ne doit rien importer de déprécié (scipy.odr disparaît avec SciPy 1.19)."""
     import importlib
     import sys
 
-    for nom in [n for n in sys.modules if n == "ZBF" or n.startswith("scipy.odr")]:
+    for nom in [n for n in sys.modules if n.startswith(("zbf", "scipy.odr"))]:
         del sys.modules[nom]  # sinon un module déjà importé ne réémet pas son avertissement
     with warnings.catch_warnings():
         warnings.simplefilter("error", DeprecationWarning)
-        importlib.import_module("ZBF")
+        importlib.import_module("zbf")
 
 
 def test_entete_lu_champ_par_champ(fabrique):
@@ -81,7 +81,7 @@ def test_aller_retour_octet_pres(fabrique, tmp_path, polarise):
     Ey = 3.0 * motif(8, 4) if polarise else None
     ecrire_zbf(tmp_path / "source.zbf", motif(8, 4), Ey, zx=1.0, zRx=2.0, wx=3.0, zy=4.0, zRy=5.0, wy=6.0,
                recepteur=0.5, systeme=0.25)
-    from ZBF import ZBF
+    from zbf import ZBF
 
     zbf = ZBF(tmp_path / "source.zbf")
     zbf.writeBeamFile(tmp_path / "copie.zbf")
@@ -93,7 +93,7 @@ def test_aller_retour_octet_pres(fabrique, tmp_path, polarise):
 
 
 def test_ecriture_conserve_les_modifications(fabrique, tmp_path):
-    from ZBF import ZBF
+    from zbf import ZBF
 
     zbf = fabrique(motif(8, 4) + 1.0)
     zbf.setTotalPower(2.0)
@@ -104,7 +104,7 @@ def test_ecriture_conserve_les_modifications(fabrique, tmp_path):
 
 
 def test_ecriture_sur_place(fabrique):
-    from ZBF import ZBF
+    from zbf import ZBF
 
     zbf = fabrique(motif(8, 4) + 1.0, nom="sur_place.zbf")
     zbf.setTotalPower(5.0)
@@ -159,7 +159,7 @@ def test_str(fabrique):
 
 
 def test_fichier_tronque(tmp_path):
-    from ZBF import ZBF
+    from zbf import ZBF
 
     chemin = ecrire_zbf(tmp_path / "tronque.zbf", motif(8, 4))
     chemin.write_bytes(chemin.read_bytes()[:-16])

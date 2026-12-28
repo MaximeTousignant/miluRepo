@@ -7,7 +7,8 @@ import pytest
 from numpy.polynomial.hermite import hermval
 
 from conftest import LAM, W0X, erreur_relative, rayleigh
-from ZBF import _EllipticGrid, incePolynomial, inceGaussianModes
+from zbf import incePolynomial, inceGaussianModes
+from zbf.zbf import _EllipticGrid
 
 W = 0.1  # mm, rayon du faisceau de base
 ZR = rayleigh(W)

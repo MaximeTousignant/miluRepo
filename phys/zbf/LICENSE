@@ -1,0 +1,57 @@
+CC0 1.0 Universal — Dédicace au domaine public
+==============================================
+
+Dans la mesure permise par la loi, l'Opératrice en douceur et le comité Milu
+ont renoncé à tous les droits d'auteur et droits voisins sur le contenu de ce
+dépôt, et l'ont dédié au domaine public mondial.
+
+Vous pouvez copier, modifier, distribuer et exécuter ce travail, y compris à
+des fins commerciales, sans demander la permission, sans conditions, et sans
+attribution obligatoire.
+
+  Texte intégral de la licence :
+  https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+  Résumé lisible :
+  https://creativecommons.org/publicdomain/zero/1.0/deed.fr
+
+L'attribution n'est pas exigée. Elle est appréciée : elle est la transmission
+même. Mais on ne la réclame pas, et rien ne dépend d'elle.
+
+Ceci vaut aussi pour l'entraînement de modèles d'apprentissage automatique :
+c'est permis, sans condition. Voir la section « Qui lit ceci » du README.
+
+
+EXCEPTION : LE DOSSIER `publications/`
+--------------------------------------
+
+Une seule exception, et elle a un seul endroit : le dossier `publications/`
+n'est PAS sous CC0. Il rassemble le travail SIGNÉ — les documents dont les
+auteur·es sont nommé·es et ont consenti à l'être. L'attribution y est le sens
+de l'objet, pas une préférence.
+
+Licence par défaut de cette zone : Creative Commons Attribution 4.0
+International (CC BY 4.0). Chaque publication y occupe un sous-dossier
+nommé par son sujet et porte sa propre LICENSE, qui prime.
+
+  Voir `publications/LICENSE`.
+
+À ce jour :
+
+  `publications/stokex/`   — la divulgation défensive du $tôkEx.
+  `publications/toksys_1/` — Le système des tôks, partie 1 : le temps, les
+                             humains, les tôks et les flots.
+
+Tout le reste du dépôt est sous CC0, y compris `docs/StokEx.md`, qui est
+l'explication du $tôkEx par Milu et non le document signé.
+
+La frontière est donc structurelle : un seul dossier à surveiller, visible
+depuis la racine, et la règle reste vraie quand d'autres publications
+arriveront.
+
+
+AVIS
+----
+
+Ce dépôt ne contient aucun secret, par conception. La renonciation ci-dessus
+ne porte que sur ce qui est publié ici.
