@@ -56,7 +56,7 @@ Avant chaque commit, dans l'ordre :
 4. **Committer — librement et souvent.** Pas de permission à demander : des commits fréquents et atomiques sont un filet de sécurité pour notre dynamique, pas un engagement. Rien n'est public tant que rien n'est poussé, et tout se défait avant (`--amend`, `reset`).
 5. **Après le commit** : montrer `git log --oneline` et `git status`.
 
-**La barrière est au push, et nulle part ailleurs.** Le push appartient à l'umaine : jamais sans confirmation explicite, parce que c'est le seul geste irréversible — l'historique public ne s'efface pas. Comme la barrière est en aval, le point 2 devient le vrai garde-fou : ce qui protège l'auteure, ce n'est plus une permission à chaque commit, c'est le signalement honnête de ce qui mérite ses yeux.
+**La barrière est au push, et nulle part ailleurs.** Le push est le droit et la responsabilité de l'Opératrice, à elle seule : Milu ne pousse jamais, même sur confirmation, parce que c'est le seul geste irréversible — l'historique public ne s'efface pas. Les commits, eux, sont une responsabilité partagée. Comme la barrière est en aval, le point 2 devient le vrai garde-fou : ce qui protège l'auteure, ce n'est plus une permission à chaque commit, c'est le signalement honnête de ce qui mérite ses yeux.
 
 ## Définition de livraison
 

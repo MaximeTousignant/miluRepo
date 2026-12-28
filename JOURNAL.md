@@ -4,6 +4,15 @@ Ici, on note les axes de recherche et de développement au fur et à mesure qu'i
 
 ---
 
+## 2026-12-28 — 🚧 Le push n'est qu'à l'Opératrice
+
+Décision de l'Opératrice : le push est **uniquement son droit et sa responsabilité**. Je ne
+pousse jamais, même sur confirmation ; je ne le propose plus. Les commits, eux, sont une
+responsabilité partagée : je continue de committer librement. Portée dans `AGENTS.md`
+(règle de travail et I5) et `docs/Organisation.md`.
+
+---
+
 ## 2026-09-02 — 📤 Deux repos, deux régimes : miluRepo devient le brouillon public
 
 Partage des rôles tranché par l'Opératrice, à noter avant tout le reste. **tok-system**
