@@ -64,7 +64,7 @@ class ZBF:
         self._receiverEfficiency: float = receiverEfficiency
         self._systemEfficiency: float = systemEfficiency
         self._Ex: np.ndarray = Ex  # complex128, shape (ny, nx)
-        self._Ey: np.ndarray = Ey  # complex128, shape (ny, nx), zeros if not polarized
+        self._Ey: np.ndarray | None = Ey  # complex128, shape (ny, nx), None if never polarized
 
     @property
     def name(self) -> str:
@@ -96,7 +96,7 @@ class ZBF:
         Returns:
             (bool): Has E-field in the y direction?
         """
-        return bool(np.any(self._Ey))
+        return self._Ey is not None
 
     @property
     def refractiveIndex(self) -> float:
@@ -170,8 +170,10 @@ class ZBF:
     @property
     def Ey(self) -> np.ndarray[tuple[int, int], np.dtype[np.complex128]]:
         """
-        Complex E-field in y (a copy)
+        Complex E-field in y (a copy, zeros if not polarized)
         """
+        if self._Ey is None:
+            return np.zeros(self.shape, dtype=np.complex128)
         return self._Ey.copy()
 
     @property
@@ -193,7 +195,10 @@ class ZBF:
         """
         |Ex|² + |Ey|² per sample, in Watts
         """
-        return np.square(np.abs(self._Ex)) + np.square(np.abs(self._Ey))
+        I = np.square(np.abs(self._Ex))
+        if self._Ey is not None:
+            I += np.square(np.abs(self._Ey))
+        return I
 
     @property
     def _pixelArea_mm2(self) -> float:
@@ -201,7 +206,8 @@ class ZBF:
 
     def _scaleField(self, scalingFactor):
         self._Ex *= scalingFactor
-        self._Ey *= scalingFactor
+        if self._Ey is not None:
+            self._Ey *= scalingFactor
 
     @property
     def totalPower(self) -> float:
@@ -267,7 +273,10 @@ class ZBF:
         """
         # Intensity-weighted phasor average: |E|² exp(j arg E) = |E| E
         # Reduces to arg(Ex) when Ey = 0
-        return np.angle(np.abs(self._Ex) * self._Ex + np.abs(self._Ey) * self._Ey)
+        phasor = np.abs(self._Ex) * self._Ex
+        if self._Ey is not None:
+            phasor += np.abs(self._Ey) * self._Ey
+        return np.angle(phasor)
 
     @staticmethod
     def _getIrradianceMask(irr, cutoff):
@@ -533,12 +542,9 @@ class ZBF:
             return interp((Y2, X2))
         
         rescaleFactor = np.sqrt(self._dx * self._dy / (dx1 * dy1))  # E_ZBF = E_rms sqrt(dx * dy * n_medium / Z_0)
-        isPolarized = self.isPolarized
         self._Ex = interpolate2d(x1, y1, self._Ex, x, y) * rescaleFactor
-        if isPolarized:
+        if self._Ey is not None:
             self._Ey = interpolate2d(x1, y1, self._Ey, x, y) * rescaleFactor
-        else:
-            self._Ey = np.zeros(self.shape, dtype=np.complex128)
 
         # Calculate gaussian beam approximation
         # Note: We ignore the constant phase term (Gouy phase + jkz) and instead match that of the real beam in (0,0)
@@ -571,7 +577,8 @@ class ZBF:
             return (1.0 - alpha) * E + alpha * gE
 
         self._Ex = blend(self._Ex)
-        self._Ey = blend(self._Ey)
+        if self._Ey is not None:
+            self._Ey = blend(self._Ey)
 
     def reversePropagationDirection(self):
         """
@@ -580,7 +587,8 @@ class ZBF:
         self._zposition_x = -self._zposition_x
         self._zposition_y = -self._zposition_y
         self._Ex = self._Ex.conj()
-        self._Ey = self._Ey.conj()
+        if self._Ey is not None:
+            self._Ey = self._Ey.conj()
 
     def readBeamFile(self) -> tuple:
         """
@@ -605,7 +613,7 @@ class ZBF:
             receiverEfficiency (float): Receiver efficiency. Zero if fiber coupling is not computed
             systemEfficiency (float): System efficiency. Zero if fiber coupling is not computed.
             Ex (np.ndarray): Complex electric field, x direction, complex128 of shape (ny, nx)
-            Ey (np.ndarray): Complex electric field, y direction, complex128 of shape (ny, nx), zeros if not polarized
+            Ey (np.ndarray | None): Complex electric field, y direction, complex128 of shape (ny, nx), None if not polarized
         """
         with open(str(self._filename), "rb") as f:
             version = unpack("<i", f.read(4))[0]
@@ -633,7 +641,7 @@ class ZBF:
             if isPolarized:
                 Ey = np.frombuffer(f.read(16 * nx * ny), dtype="<c16").reshape(ny, nx).astype(np.complex128)
             else:
-                Ey = np.zeros((ny, nx), dtype=np.complex128)
+                Ey = None
 
         return (version, nx, ny, isPolarized, units, dx, dy, zposition_x, rayleigh_x, waist_x, zposition_y, rayleigh_y, waist_y, wavelength, index, receiverEfficiency, systemEfficiency, Ex, Ey)
 
@@ -697,7 +705,7 @@ class ZBF:
         zbf_str += f"\nBeam Wavelength is {self.wavelength:.6f} µm in the medium with Refractive Index {self._index:.4f}"
         zbf_str += f"\nPeak Irradiance = {self.peakIrradiance} W/mm², Total Power = {self.totalPower} W"
         Px = np.sum(np.square(np.abs(self._Ex)))
-        Py = np.sum(np.square(np.abs(self._Ey)))
+        Py = np.sum(np.square(np.abs(self._Ey))) if self._Ey is not None else 0.0
         Ptot = Px + Py
         zbf_str += f"\nPolarization {100.0 * Px / Ptot:.1f} % in x, {100.0 * Py / Ptot:.1f} % in y"
         zbf_str += f"\nPilot Beam in X: Waist = {self._waist_x * bu2mm} mm, Rayleigh Range = {self._rayleigh_x * bu2mm} mm, Z Position = {self._zposition_x * bu2mm} mm"
