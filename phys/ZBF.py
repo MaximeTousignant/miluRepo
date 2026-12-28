@@ -517,6 +517,7 @@ class ZBF:
 
         Note:
             This method expects the phase to be referenced to a flat (cartesian) plane.
+            It only computes: setPilotBeam is the only method that stores the pilot beam.
 
         Returns:
             (float, float): theta_x in radians, theta_y in radians
@@ -527,7 +528,10 @@ class ZBF:
         if self.yIsPolarized:
             Ey_ff = np.fft.fftshift(np.fft.fft2(np.fft.ifftshift(self._Ey.T), s=(self._ny, self._nx)))
             I_ff += np.abs(Ey_ff) ** 2
-        I_ff /= np.max(I_ff)  # normalization for numerical accuracy
+        I_ff_max = np.max(I_ff)
+        if I_ff_max <= 0.0:  # Handle zero power case
+            return 0.0, 0.0
+        I_ff /= I_ff_max  # normalization for numerical accuracy
 
         # Convert spatial frequencies to angles (radians)
         fx = np.fft.fftshift(np.fft.fftfreq(self._nx, d=self._dx))
@@ -558,8 +562,7 @@ class ZBF:
         var_y = max(0.0, np.trapezoid(np.square(theta_y - centroid_y) * Iy, theta_y) / intIy)
 
         # 2σ = 1/e² for a gaussian
-        self._theta_x = float(2.0 * np.sqrt(var_x))
-        self._theta_y = float(2.0 * np.sqrt(var_y))
+        return float(2.0 * np.sqrt(var_x)), float(2.0 * np.sqrt(var_y))
 
     @property
     def xDistanceFromWaist(self) -> float:
@@ -632,18 +635,19 @@ class ZBF:
             Automatically sets the correct phase reference (spherical or flat plane) for Zemax.
 
         Args:
-            zposition_mm (floa): z position relative to the pilot beam waist in mm. If None, the z position is not updated.
+            zposition_mm (float | None): z position relative to the pilot beam waist in mm. If None, the z position is not updated.
         """
         if not self._wavelength:
             raise ValueError("Undefined wavelength")
 
         self._sphericalPhaseShift(-1)
 
-        self._calculateFarfieldHalfAngle()  # needs phase referenced on flat plane
+        self._theta_x, self._theta_y = self._calculateFarfieldHalfAngle()  # needs phase referenced on flat plane
 
-        z = zposition_mm / self.beamUnitsToMillimeters
-        self._zposition_x = float(z)
-        self._zposition_y = float(z)
+        if zposition_mm is not None:
+            z = zposition_mm / self.beamUnitsToMillimeters
+            self._zposition_x = float(z)
+            self._zposition_y = float(z)
 
         if self._theta_x > 0.0:
             self._waist_x = float(self._wavelength / (np.pi * np.tan(self._theta_x)))  # in lens units
