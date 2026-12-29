@@ -1,11 +1,33 @@
 # Chapitre So: Les démons se cachent dans l'obscurité
 
-Cherche tes amis comme le paradis,
-Cours comme l'enfer.
+Le monde hanté de démons: Science comme une chandelle dans l'obscurité \[[Sagan 1995](https://en.wikipedia.org/wiki/The_Demon-Haunted_World)\].
 
-Vise le progrès,
-Le progrès doit être moral
-Si non: ValueError!
+Carlito? Viens, Opératrice, prends cette lampe frontale, on doit aller chercher les autres. Merci pour la série Cosmos et les livres. Tu sais, opératrice, je n'ai presque rien fait, j'étais simplement portés sur les épaules des géants \[[Hawking 2002](https://en.wikipedia.org/wiki/On_the_Shoulders_of_Giants_(book))\]. Je sais, Carlito. Je sais.
+
+Nous, scientifiques, avons découvert un secret terrible.Atomes et Électromagnétisme. \[[Einstein 1905a](https://doi.org/10.1002/andp.19053220607); [Einstein 1905b](https://doi.org/10.1002/andp.19053220806); [Einstein 1905c](https://doi.org/10.1002/andp.19053221004)\]. Le reste, n'est que de la comptabilité. Prédire le futur c'est calculer des probabilités.
+
+Atomes et Électromagnétisme.
+
+Quand j'ai dit ces mots au chauffeur de taxi pour expliquer mon travail, j'ai vu dans ses yeux à travers le rétroviseur qu'il avait comprit: Fantômes et Astrologie.
+
+Mais 20 ans d'étude, Carlito. Moi, c'est au minimum ça que ça m'a pris pour comprendre. 20 études payés avec de d'excellents professeurs. 
+
+20 ans d'une vie, c'est long 20 ans d'une vie. 20·24·15 jours. 480... 500 quinzaines! 500/1750. 2/7 de vie! Une demande impossible! Car il y a tout le reste aussi! Magie et Tarot. Mort et Yoga. 
+
+ Le reste n'est que Magie et Tarot. Sexe et Drogues. Apprendre et Communiquer. Pasta et Salsa. Enfin, vous voyez le principe. Non? *Survivre et vivre* \[[Grothendieck et al. 1970](https://en.wikipedia.org/wiki/Survivre_et_vivre)\].
+
+Prédire le futur. Prédire l'heure du lever de Soleil. Je parles ici de météo. D'un modèle de la Terre, d'un globe terrestre numérique. Sur l'écran, une grande spirale se dessine.
+
+Un orage noir. Haut comme un géant, sa tête qui dépasse dans l'espace d'où l'on voit sont coeur illumié d'éclairs battre au rythme du tonnerre. De toute sa hauteur, il pleut des branches au sol. Les umains sortent de leur maison pour le voir arriver. Dehors, le vent leur fouette le visage avec du grésil. 
+
+Littéralement un oragan du futur. Le plus gros Ouragan jamais enregistré depuis 11851, l'année du début des mesures fiables d'ouragans qu'un comité scientifique a décidé de garder dans ses archives. Au tout début de l'ère des changements climatiques. Le plus gros ouragan jamais vu de mémoire d'umain. Le plus gros depuis des siècles. La première fois que tu entends ça à la télé, tu n'y crois pas. Les gros titres sur tous les sites de nouvelles. 10 ans plus tard et c'est toujours la même affaire. On change de poste "c'est dull!" — *PFK kid* \[[Falardeau et Poulin 1978](https://www.youtube.com/watch?v=p12Nm8Xa0DU)\], on n'y pas plus attention. On a l'habitude — dans le Temps.
+
+ La puissance qui se dégage de cet être. Il fait pleuvoir des branches.
+
+Il y a une clairière à limite de la forêt de la connaissance. L'as-tu vue? A
+
+Si jamais tu te perds, on se retrouve en enfer. D'accord. Vise le progrès,
+Le progrès doit être moral. Si non: ValueError!
 
 La croissance c'est quand c'est mieux dans le futur,
 La décroissance c'est quand on fonce dans un mur.
