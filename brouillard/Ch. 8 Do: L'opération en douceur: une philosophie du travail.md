@@ -1,7 +1,7 @@
 # Chapitre Do: L'opération en douceur: une philosophie du travail
 
 
-
+Trouve toi un projet et fais toi pas chier.
 
 Il s'agit d'un philosophie du travail qu'il faut développer.
 Un amour de la sagesse du travail. C'est ce que dans ce texte j'appelerai la culture de l'opération en douceur.

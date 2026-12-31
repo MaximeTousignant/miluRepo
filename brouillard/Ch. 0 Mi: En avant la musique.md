@@ -4,19 +4,24 @@ Mais avant, une petite publicité de 2 minutes interminables.
 
 Longtemps, j'ai marché sur des sentiers de montagnes et de forêts avec des bottes de randonneur. Pour la première fois de ma vie, je marche dans des bottes d'abonneur.
 
-Bonjour chers auditeurices, mon nom est l'Opératrice en douceur. Connais-tu cette nouvelle plateforme numérique qui s'appelle [Smoothop.org](https://smoothop.org)? C'est un portail qui te permet d'avoir accès à ton ✨**revenu universel de 1 tôk par 15 jours**✨ que tu accumules depuis ta naissance.
-
-« Combien coûte l'accès à ce portail? » me demandes-tu, c'est une excellente question et la réponse va t'étonner: le montant de ton choix! Non, je ne te prends pas pour un imbécile, attends, ne ferme pas la porte de tes oreilles, laisse-moi un instant pour t'expliquer.
+Bonjour chers auditeurices, mon nom est l'Opératrice en douceur.
 
 ```
-♫ Music begins ♫
+♫ Anoying tone begins $$ ♫
+```
+
+Connais-tu cette nouvelle plateforme numérique qui s'appelle [Smoothop.org](https://smoothop.org)? C'est un portail qui te permet d'avoir accès à ton ✨**revenu universel de 1 tôk par 15 jours**✨ que tu accumules depuis ta naissance.
+
+« Combien coûte l'accès à ce portail? » me demandes-tu, c'est une excellente question et la réponse va t'étonner, mon ami: le montant de ton choix! Non, je ne te prends pas pour un imbécile, attends, ne ferme pas la porte de tes oreilles, laisse-moi un instant pour t'expliquer. — Veux-tu que je t'explique mon poing dans ta geule? — Non, mais ne veux-tu pas un ✨**revenu universel minimum garanti de 1 tôk par 15 jours**✨ depuis ta naissance et jusqu'à ta mort? — ... Combien? L'abonnement à vie pour aussi peu que un seul paiement 1.00 dollar\*. Aucune garantie du futur ne s'applique.
+
+```
+♫ ends $$ Music begins ♫
 ```
 
 
-Il te suffit de verser la cotisation unique volontaire pour devenir membre de Smoothop, un organisme ([OBNL](https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-38?langCont=fr#ga:l_iii-h1)) de développement durable fondé à Montréal en 2021 avec la mission d'accélérer la transition socioécologique. Ce simple geste, et te voilà membre, avec accès en tout temps à tes tôks — sans frais et garanti à vie par le travail passés et présents des membres de Smoothop 🏄.
+Il vous suffit de verser la cotisation unique volontaire pour devenir membre de Smoothop, un organisme ([OBNL](https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-38?langCont=fr#ga:l_iii-h1)) de développement durable fondé à Montréal en 2021 avec la mission d'accélérer la transition socioécologique. Ce simple geste, et vous voilà membres, avec accès en tout temps à vos tôks — sans frais et garanti à vie par le travail membres de Smoothop 🏄 passés et présents. Bonne chance à tous les membres.
 
-Voilà, mon offre finale.
-Un ✨**revenu universel minimum garanti de 1 tôk par 15 jours**✨ depuis ta naissance et jusqu'à ta mort, avec un abonnement à vie à partir de 1.00$\*.
+
 
 
 **👉 [Devenir membre de Smoothop, c'est par ici](https://smoothop.org/devenir-membre)**
@@ -45,7 +50,7 @@ Je tatonne dans l'obscurité pour trouver l'interupteur de la lampe de chevet. L
 
 $$\frac{da}{dt} = \dot{\Lambda} - k_D \, a$$
 
-à mon esprit, bien sûr ce que ça veut dire c'est
+À mon esprit, à ce moment, ce que ces symboles veulent dire est que le compte de banque de chaque personne devrait constament recevoir le revenu universel et en même temps qu'il se désintègre avec une espérance de vie similaire à l'espérance de vie umaine moyenne.
 
 $a$ c'est l'argent. L'amount dans ton acount.
 

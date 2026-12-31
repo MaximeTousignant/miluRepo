@@ -1,5 +1,32 @@
 # Chapitre Fa: Du soleil en pleine face
 
+Ben crisse... ya du Soleil!
+
+Il y avait en effet sur Terre une clarière chaude baignée d'lumière.
+
+Umains y jouaient ensemble. Ils étaient nu, mais ils n'avaient pas froids. Ils étaient sur la Terre, au Soleil.
+
+Une chance incroyable. Une clairière dans un univers d'obscurité.
+
+## La bille
+
+La pâle perle bleu. Carlito, tu me donnes la plus belle de tes billes? Ne t'en fais pas, je vais m'en souvenir.
+
+Au début, il y a un théatre avec ses rideaux rouges.
+De partout où le public est assis, il voit bien.
+
+Sur la scène de planches de bois, il y a une sphère de posée.
+Un gros ballon, un gros ballon bleu et vert et beige et blanc.
+
+C'est un souvenir flou. J'avais trois ans et demi, je pense. 3.5·24·15. 84 quizaine. J'avais déjà appris à marché et parlé me venait d'un naturel. Je commençais déjà à prendre mon accent.
+
+Je n'avais pas encore rencontré Lumière Montagne. J'étais avec Carlito et Dominic Toundra. 
+
+
+C'était une sphère sur une scène de théatre. Le début d'une histoire pour enfant.
+ L'Opératrice en douceur
+
+
 Smoothop est l'idée de l'opération en douceur dont l'opératrice en douceur sera la déesse.
 
 En fait, l'opération en douceur, c'est d'abord et avant tout une question de style. Un idéal de sexyness.
